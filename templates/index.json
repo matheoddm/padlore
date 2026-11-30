@@ -162,16 +162,16 @@
         "link_label": "Shop All Mats",
         "link": "/collections/all",
         "price_prefix": "From",
+        "view_label": "View design",
+        "badge_text": "30 Sizes",
+        "show_index": true,
         "show_second_image": true,
+        "header_style": "centered",
         "layout": "sheet",
         "color_scheme": "scheme-1",
         "surround_scheme": "scheme-3",
         "padding_top": 56,
-        "padding_bottom": 56,
-        "header_style": "centered",
-        "show_index": true,
-        "view_label": "View design",
-        "badge_text": "30 Sizes"
+        "padding_bottom": 56
       }
     },
     "padlore_customize": {
@@ -223,15 +223,25 @@
       "blocks": {
         "design_1": {
           "type": "design",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/Silent_Forest.png",
+            "title": ""
+          }
         },
         "design_2": {
           "type": "design",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": ""
+          }
         },
         "design_3": {
           "type": "design",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": ""
+          }
         }
       },
       "block_order": [
