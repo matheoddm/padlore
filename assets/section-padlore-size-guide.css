@@ -342,3 +342,160 @@
     transition: none;
   }
 }
+
+/* ---------- Size Guide page additions ---------- */
+
+/* Group titles inside the list of sizes (lines starting with # in the setting). */
+.padlore-sg__group {
+  flex-basis: 100%;
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.45);
+}
+
+.padlore-sg__group:first-child {
+  margin-top: 0;
+}
+
+.padlore-sg__desks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Large desk on top, choices below (Size Guide page): same order as on phones. */
+@media screen and (min-width: 990px) {
+  .padlore-sg--stacked .padlore-sg__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.4rem;
+  }
+
+  .padlore-sg--stacked .padlore-sg__panel {
+    display: contents;
+  }
+
+  .padlore-sg--stacked .padlore-sg__heading,
+  .padlore-sg--stacked .padlore-sg__subheading {
+    order: -2;
+  }
+
+  .padlore-sg--stacked .padlore-sg__panel .padlore-sg__subheading {
+    margin-top: -1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .padlore-sg--stacked .padlore-sg__stage {
+    order: -1;
+  }
+
+  .padlore-sg--stacked .padlore-sg__label-title {
+    margin: 1.2rem 0 -1.2rem;
+  }
+
+  .padlore-sg--stacked .padlore-sg__button {
+    align-self: flex-start;
+    margin-top: 1.2rem;
+  }
+}
+
+/* Size table */
+.padlore-sg__table {
+  margin-top: 5.6rem;
+}
+
+.padlore-sg__table-heading {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2rem, 2vw, 2.6rem);
+  font-weight: 700;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-sg__rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .padlore-sg__rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.padlore-sg__row-group {
+  grid-column: 1 / -1;
+  margin: 2.4rem 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.45);
+}
+
+.padlore-sg__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.8rem;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.1);
+  background: none;
+  font: inherit;
+  font-size: 1.4rem;
+  text-align: left;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+}
+
+.padlore-sg__row-dim {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.padlore-sg__row-fit {
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.padlore-sg__row-go {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--padlore-violet, #8b5cf6);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.padlore-sg__row[aria-pressed='true'] .padlore-sg__row-dim {
+  color: var(--padlore-violet, #8b5cf6);
+}
+
+.padlore-sg__row:focus-visible {
+  outline: 0.2rem solid var(--padlore-violet, #8b5cf6);
+  outline-offset: 0.2rem;
+}
+
+.padlore-sg__row:focus-visible .padlore-sg__row-go {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-sg__row:hover .padlore-sg__row-go {
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-sg__row {
+    grid-template-columns: 9.6rem minmax(0, 1fr);
+  }
+
+  .padlore-sg__row-go {
+    display: none;
+  }
+}

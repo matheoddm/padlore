@@ -44,7 +44,7 @@
 <div class="padlore-sg-frame padlore-sg-frame--{{ section.settings.layout }} color-{{ section.settings.surround_scheme }} gradient">
   <div
     id="PadloreSizeGuide-{{ section.id }}"
-    class="padlore-sg color-{{ section.settings.color_scheme }} gradient"
+    class="padlore-sg padlore-sg--{{ section.settings.arrangement }} color-{{ section.settings.color_scheme }} gradient"
     data-padlore-sg
     data-desk-width="{{ section.settings.desk_width }}"
     data-desk-depth="{{ section.settings.desk_width | divided_by: 2 }}"
@@ -118,7 +118,7 @@
             <img src="{{ 'padlore-sg-mouse.webp' | asset_url }}" alt="" width="586" height="1100" loading="lazy">
           </div>
           <span class="padlore-sg__label" data-sg-label aria-live="polite"></span>
-          <span class="padlore-sg__ref">
+          <span class="padlore-sg__ref" data-sg-ref data-sg-ref-label="{{ section.settings.desk_label | escape }}">
             {{- section.settings.desk_label | escape }} {{ section.settings.desk_width }} × {{ section.settings.desk_width | divided_by: 2 }} cm · to scale
           </span>
         </div>
@@ -126,7 +126,7 @@
 
       <div class="padlore-sg__panel">
         {%- if section.settings.heading != blank -%}
-          <h2 class="padlore-sg__heading">{{ section.settings.heading | escape }}</h2>
+          <{{ section.settings.heading_tag }} class="padlore-sg__heading">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
         {%- endif -%}
         {%- if section.settings.subheading != blank -%}
           <p class="padlore-sg__subheading">{{ section.settings.subheading | escape }}</p>
@@ -165,10 +165,29 @@
           </div>
         {%- endif -%}
 
+        {%- if section.settings.show_desk_picker -%}
+          <p class="padlore-sg__label-title" id="PadloreSgDesk-{{ section.id }}">{{ section.settings.desk_picker_label | escape }}</p>
+          <div class="padlore-sg__desks" role="group" aria-labelledby="PadloreSgDesk-{{ section.id }}">
+            {%- for d in (12..18) -%}
+              {%- assign dw = d | times: 10 -%}
+              {%- if dw == 120 or dw == 140 or dw == 160 or dw == 180 -%}
+                <button type="button" class="padlore-sg__size padlore-sg__desk" data-sg-desk="{{ dw }}" aria-pressed="{% if dw == section.settings.desk_width %}true{% else %}false{% endif %}">
+                  {{- dw }} cm
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
         <p class="padlore-sg__label-title" id="PadloreSgSizes-{{ section.id }}">{{ section.settings.size_label | escape }}</p>
         <div class="padlore-sg__sizes" role="group" aria-labelledby="PadloreSgSizes-{{ section.id }}">
           {%- assign first_size = true -%}
           {%- for line in size_lines -%}
+            {%- assign first_char = line | strip | slice: 0 -%}
+            {%- if first_char == '#' -%}
+              <span class="padlore-sg__group">{{ line | strip | remove_first: '#' | strip | escape }}</span>
+              {%- continue -%}
+            {%- endif -%}
             {%- liquid
               assign parts = line | strip | split: '|'
               assign dims = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | split: 'x'
@@ -210,6 +229,45 @@
         {%- endif -%}
       </div>
     </div>
+
+    {%- if section.settings.show_table -%}
+      <div class="padlore-sg__table page-width">
+        {%- if section.settings.table_heading != blank -%}
+          <h3 class="padlore-sg__table-heading">{{ section.settings.table_heading | escape }}</h3>
+        {%- endif -%}
+        <div class="padlore-sg__rows" role="group" aria-label="{{ section.settings.table_heading | escape }}">
+          {%- for line in size_lines -%}
+            {%- assign first_char = line | strip | slice: 0 -%}
+            {%- if first_char == '#' -%}
+              <p class="padlore-sg__row-group">{{ line | strip | remove_first: '#' | strip | escape }}</p>
+              {%- continue -%}
+            {%- endif -%}
+            {%- liquid
+              assign parts = line | strip | split: '|'
+              assign dims = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | split: 'x'
+              assign w = dims[0] | strip | plus: 0
+              assign h = dims[1] | strip | plus: 0
+              if w < 50
+                assign fits = section.settings.fit_small
+              elsif w < 80
+                assign fits = section.settings.fit_compact
+              elsif w < 100
+                assign fits = section.settings.fit_medium
+              else
+                assign fits = section.settings.fit_large
+              endif
+            -%}
+            {%- if w > 0 and h > 0 -%}
+              <button type="button" class="padlore-sg__row" data-sg-size data-w="{{ w }}" data-h="{{ h }}" aria-pressed="false">
+                <span class="padlore-sg__row-dim">{{ w }} × {{ h }} cm</span>
+                <span class="padlore-sg__row-fit">{{ fits | escape }}</span>
+                <span class="padlore-sg__row-go" aria-hidden="true">{{ section.settings.table_action | escape }}</span>
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -218,7 +276,7 @@
   "name": "PADLORE Size Guide",
   "tag": "section",
   "class": "section section-padlore-size-guide",
-  "max_blocks": 6,
+  "max_blocks": 12,
   "settings": [
     {
       "type": "header",
@@ -229,6 +287,17 @@
       "id": "heading",
       "label": "Heading",
       "default": "Find your fit."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level (SEO)",
+      "info": "Use H1 when this section is the main title of a page (Size Guide page).",
+      "options": [
+        { "value": "h2", "label": "H2 (inside the homepage)" },
+        { "value": "h1", "label": "H1 (main title of a page)" }
+      ],
+      "default": "h2"
     },
     {
       "type": "textarea",
@@ -252,7 +321,7 @@
       "type": "textarea",
       "id": "sizes",
       "label": "Sizes",
-      "info": "One per line, width x height in cm, then an optional label. Example: 80x30 | Desk mat",
+      "info": "One per line: width x height in cm, then an optional label (80x30 | Desk mat). A line starting with # is a group title (# Desk mats).",
       "default": "30x25 | Mouse pad\n80x30 | Desk mat\n90x40 | Large\n120x57 | Full desk"
     },
     {
@@ -275,14 +344,72 @@
     },
     {
       "type": "header",
+      "content": "Size table (for the Size Guide page)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_table",
+      "label": "Show the size table under the desk",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "table_heading",
+      "label": "Table heading",
+      "default": "All sizes"
+    },
+    {
+      "type": "text",
+      "id": "table_action",
+      "label": "Row action label",
+      "default": "View on desk"
+    },
+    {
+      "type": "text",
+      "id": "fit_small",
+      "label": "Fits — under 50 cm wide",
+      "default": "Mouse"
+    },
+    {
+      "type": "text",
+      "id": "fit_compact",
+      "label": "Fits — 50 to 79 cm wide",
+      "default": "Compact keyboard + mouse"
+    },
+    {
+      "type": "text",
+      "id": "fit_medium",
+      "label": "Fits — 80 to 99 cm wide",
+      "default": "Full keyboard + mouse"
+    },
+    {
+      "type": "text",
+      "id": "fit_large",
+      "label": "Fits — 100 cm and wider",
+      "default": "Keyboard, mouse and more of your desk"
+    },
+    {
+      "type": "header",
       "content": "Desk"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desk_picker",
+      "label": "Let visitors choose their desk width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "desk_picker_label",
+      "label": "Desk width label",
+      "default": "My desk"
     },
     {
       "type": "range",
       "id": "desk_width",
       "min": 120,
-      "max": 200,
-      "step": 10,
+      "max": 180,
+      "step": 20,
       "unit": "cm",
       "label": "Desk width shown",
       "info": "The desk image is 2:1. Standard desk: 160 × 80 cm.",
@@ -297,6 +424,16 @@
     {
       "type": "header",
       "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "arrangement",
+      "label": "Arrangement",
+      "options": [
+        { "value": "side", "label": "Desk left, choices right" },
+        { "value": "stacked", "label": "Large desk on top, choices below" }
+      ],
+      "default": "side"
     },
     {
       "type": "select",

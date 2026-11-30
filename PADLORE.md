@@ -170,7 +170,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 1. FAQ « Good to know. » (accordéon, 3 questions, aucun délai inventé).
 2. Pied de page et finalisation de l'accueil (phase 5 : liens, réseaux et
    paiements réels seulement, retrait newsletter, accessibilité, SEO, perf).
-3. Page complète « Size Guide » (même outil, tous les designs, 30 tailles).
+3. ~~Page complète « Size Guide »~~ : modèle `templates/page.size-guide.json`
+   créé le 30/11/2026 (à valider sur la boutique).
 4. Section « Pourquoi PADLORE » (reportée : attend la confirmation fournisseur
    sur bords cousus et base caoutchouc 2 mm ; idée : raconter l'origine du nom).
 5. Logo et favicon ; pages produit et collection ; produit modèle 30 tailles
@@ -196,8 +197,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : page complète « Size Guide » (30 tailles, tous les
-designs) — plan proposé, en attente d'accord ; puis FAQ, puis pied de page.
+**Prochaine étape** : le fondateur crée la page « Size Guide » (modèle
+`page.size-guide`) et la vérifie ; puis FAQ, puis pied de page.
 
 ## Feuille de route
 
@@ -457,3 +458,9 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   3:1 principal), découpés d'une planche générée par ChatGPT (≈ 550–750 px de
   large : suffisant pour l'aperçu, pas pour l'impression). Blocs : champs
   « Format 2 » à « Format 6 » pour les autres designs.
+- **Page « Size Guide »** (`templates/page.size-guide.json`, 30/11/2026) : même
+  section `padlore-size-guide` en disposition « stacked » (grand bureau en
+  haut), titre en H1, 30 tailles groupées (lignes « # Mouse pads » etc. dans le
+  réglage Sizes), sélecteur « My desk » 120/140/160/180 cm, tableau « All
+  sizes » (ce qui tient sur chaque taille ; un clic affiche la taille sur le
+  bureau), bouton « Shop all mats ». Jusqu'à 12 designs.

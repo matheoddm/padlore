@@ -16,6 +16,9 @@
 
     var deskW = parseFloat(section.dataset.deskWidth) || 160;
     var deskH = parseFloat(section.dataset.deskDepth) || deskW / 2;
+    var desks = section.querySelectorAll('[data-sg-desk]');
+    var ref = section.querySelector('[data-sg-ref]');
+    var current = null;
     var mat = section.querySelector('[data-sg-mat]');
     var keyboard = section.querySelector('[data-sg-keyboard]');
     var mouse = section.querySelector('[data-sg-mouse]');
@@ -74,9 +77,12 @@
       place(keyboard, keyboardX, cy, KEYBOARD[0], KEYBOARD[1]);
       place(mouse, mouseX, cy, MOUSE[0], MOUSE[1]);
       if (label) label.textContent = w + ' × ' + h + ' cm';
+      current = button;
 
+      // chips and table rows for the same size stay in sync
       sizes.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+        var same = b.dataset.w === button.dataset.w && b.dataset.h === button.dataset.h;
+        b.setAttribute('aria-pressed', same ? 'true' : 'false');
       });
     }
 
@@ -93,6 +99,28 @@
     sizes.forEach(function (b) {
       b.addEventListener('click', function () {
         setSize(b);
+        // from the table: bring the desk back into view
+        if (b.classList.contains('padlore-sg__row')) {
+          var scene = section.querySelector('.padlore-sg__scene');
+          if (scene && scene.getBoundingClientRect().top < 0) {
+            scene.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              block: 'center'
+            });
+          }
+        }
+      });
+    });
+
+    desks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        deskW = parseFloat(b.dataset.sgDesk);
+        deskH = deskW / 2;
+        desks.forEach(function (d) {
+          d.setAttribute('aria-pressed', d === b ? 'true' : 'false');
+        });
+        if (ref) ref.textContent = (ref.dataset.sgRefLabel || 'Desk') + ' ' + deskW + ' × ' + deskH + ' cm · to scale';
+        if (current) setSize(current);
       });
     });
     designs.forEach(function (b) {

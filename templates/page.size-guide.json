@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "size_guide": {
+      "type": "padlore-size-guide",
+      "blocks": {
+        "design_zen": {
+          "type": "design",
+          "settings": {
+            "builtin": "zen-japan",
+            "title": "Zen Japan"
+          }
+        }
+      },
+      "block_order": [
+        "design_zen"
+      ],
+      "settings": {
+        "heading": "Find your fit.",
+        "heading_tag": "h1",
+        "subheading": "Choose a design and a size, and see your mat on a desk, to scale. 30 sizes, from compact mouse pads to full desk mats.",
+        "design_label": "Design",
+        "size_label": "Size",
+        "sizes": "# Mouse pads\n25x20\n30x25\n35x25\n35x30\n45x30\n45x40\n45x45\n# Desk mats\n60x30\n60x35\n60x40\n65x35\n70x30\n70x35\n70x40\n70x50\n80x30\n80x35\n80x40\n80x50\n80x55\n90x30\n90x35\n90x40\n90x45\n90x50\n# Full desk\n100x40\n100x50\n100x55\n120x50\n120x57",
+        "default_size": "80x30",
+        "button_label": "Shop all mats",
+        "button_link": "/collections/all",
+        "show_table": true,
+        "table_heading": "All sizes",
+        "table_action": "View on desk",
+        "fit_small": "Mouse",
+        "fit_compact": "Compact keyboard + mouse",
+        "fit_medium": "Full keyboard + mouse",
+        "fit_large": "Keyboard, mouse and more of your desk",
+        "show_desk_picker": true,
+        "desk_picker_label": "My desk",
+        "desk_width": 160,
+        "desk_label": "Desk",
+        "arrangement": "stacked",
+        "layout": "sheet",
+        "color_scheme": "scheme-1",
+        "surround_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "size_guide"
+  ]
+}
