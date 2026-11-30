@@ -408,4 +408,5 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   extrait de la photo de la bannière et redressé à plat (correction de
   perspective) : `assets/padlore-design-zen-japan.webp`. Option de bloc
   « PADLORE design included in the theme » (utilisée seulement sans produit ni
-  image). À remplacer par le vrai fichier d'impression quand il existera.
+  image). Remplacé le 30/11/2026 par le vrai design à plat fourni par le
+  fondateur (2000 × 667 px).
