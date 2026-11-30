@@ -231,3 +231,24 @@ a:not(.button):not(.link--text):not(.full-unstyled-link) {
     font-size: 1.4rem;
   }
 }
+
+/* ---------- PADLORE logo (image) ---------- */
+
+.header__heading-logo.padlore-logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Phones: the logo stays compact between the menu and the icons. */
+@media screen and (max-width: 749px) {
+  .header__heading-logo.padlore-logo {
+    width: 11.6rem;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .header__heading-logo.padlore-logo {
+    width: 10rem;
+  }
+}

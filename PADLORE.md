@@ -174,7 +174,7 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
    (`templates/page.size-guide.json`, lien « Size Guide » ajouté au menu).
 4. Section « Pourquoi PADLORE » (reportée : attend la confirmation fournisseur
    sur bords cousus et base caoutchouc 2 mm ; idée : raconter l'origine du nom).
-5. Logo et favicon ; pages produit et collection ; produit modèle 30 tailles
+5. ~~Logo et favicon~~ (fait le 30/11/2026) ; pages produit et collection ; produit modèle 30 tailles
    (CSV) ; configurateur « Customize Your Mat » (import, aperçu 2D, fichier
    conservé dans la commande) ; livraison par pays et devises (passer en EUR) ;
    pages légales ; page About.
@@ -472,3 +472,10 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   `snippets/padlore-sg-designs.liquid` (rendu 3 fois : calques, vignettes,
   onglets de familles). La page Size Guide contient pour l'instant Zen Japan
   (Fuji Blossom + Kyoto Mist) et Monochrome Flow (Silent Forest).
+- **Logo et favicon** (30/11/2026, fichiers du fondateur : « padlore » en
+  minuscules, le « o » est une souris violette). Intégrés au thème :
+  `assets/padlore-logo-dark.png` (en-tête, 150 px ordinateur / 116 px téléphone),
+  `assets/padlore-logo-light.png` (version blanche, prévue pour le pied de page),
+  `assets/padlore-favicon.png` + `padlore-apple-touch-icon.png` (icône violette).
+  Ils s'affichent automatiquement ; un logo ou un favicon choisi dans l'éditeur
+  Shopify les remplace.

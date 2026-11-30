@@ -208,7 +208,16 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- comment -%}PADLORE logo included in the theme (replaced by the theme editor logo if one is set){%- endcomment -%}
+          <div class="header__heading-logo-wrapper">
+            <img
+              src="{{ 'padlore-logo-dark.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ settings.logo_width }}"
+              height="{{ settings.logo_width | times: 277 | divided_by: 1000 }}"
+              class="header__heading-logo padlore-logo"
+            >
+          </div>
         {%- endif -%}
       </a>
     {%- endif -%}
@@ -245,7 +254,16 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- comment -%}PADLORE logo included in the theme (replaced by the theme editor logo if one is set){%- endcomment -%}
+          <div class="header__heading-logo-wrapper">
+            <img
+              src="{{ 'padlore-logo-dark.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ settings.logo_width }}"
+              height="{{ settings.logo_width | times: 277 | divided_by: 1000 }}"
+              class="header__heading-logo padlore-logo"
+            >
+          </div>
         {%- endif -%}
       </a>
     {%- endif -%}
