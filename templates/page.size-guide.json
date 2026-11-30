@@ -7,12 +7,31 @@
           "type": "design",
           "settings": {
             "builtin": "zen-japan",
-            "title": "Zen Japan"
+            "title": "Zen Japan — Fuji Blossom",
+            "family": "Zen Japan"
+          }
+        },
+        "design_kyoto": {
+          "type": "design",
+          "settings": {
+            "image": "shopify://shop_images/Kyoto_Mist.png",
+            "title": "Kyoto Mist",
+            "family": "Zen Japan"
+          }
+        },
+        "design_forest": {
+          "type": "design",
+          "settings": {
+            "image": "shopify://shop_images/Silent_Forest.png",
+            "title": "Silent Forest",
+            "family": "Monochrome Flow"
           }
         }
       },
       "block_order": [
-        "design_zen"
+        "design_zen",
+        "design_kyoto",
+        "design_forest"
       ],
       "settings": {
         "heading": "Find your fit.",
@@ -40,7 +59,9 @@
         "color_scheme": "scheme-1",
         "surround_scheme": "scheme-3",
         "padding_top": 48,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "family_label": "Collection",
+        "default_family": "PADLORE"
       }
     }
   },

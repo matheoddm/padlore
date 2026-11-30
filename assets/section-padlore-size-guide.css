@@ -360,6 +360,7 @@
   margin-top: 0;
 }
 
+.padlore-sg__families,
 .padlore-sg__desks {
   display: flex;
   flex-wrap: wrap;
@@ -498,4 +499,15 @@
   .padlore-sg__row-go {
     display: none;
   }
+}
+
+.padlore-sg__design[hidden] {
+  display: none;
+}
+
+/* Families: same pill as the sizes, violet outline when chosen. */
+.padlore-sg__family[aria-pressed='true'] {
+  background-color: #12121a;
+  border-color: #12121a;
+  color: #ffffff;
 }

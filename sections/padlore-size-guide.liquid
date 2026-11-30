@@ -54,62 +54,7 @@
       <div class="padlore-sg__stage">
         <div class="padlore-sg__scene" style="background-image: url('{{ 'padlore-sg-desk.webp' | asset_url }}');">
           <div class="padlore-sg__item padlore-sg__mat" data-sg-mat>
-            {%- assign design_index = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- liquid
-                assign product = block.settings.product
-                assign design_url = blank
-                if block.settings.image != blank
-                  assign design_url = block.settings.image | image_url: width: 1600
-                elsif product != blank and product.media.size > 0
-                  assign design_url = product.media.last.preview_image | image_url: width: 1600
-                elsif block.settings.builtin == 'zen-japan'
-                  assign design_url = 'padlore-design-zen-japan.webp' | asset_url
-                endif
-                assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
-              -%}
-              {%- liquid
-                # Other formats of the same design: the preview picks the one whose
-                # shape is closest to the selected size.
-                assign variants = ''
-                if block.settings.image != blank
-                  assign variants = block.settings.image | image_url: width: 1600 | append: '|' | append: block.settings.image.aspect_ratio
-                endif
-                for n in (2..6)
-                  assign key = 'image_' | append: n
-                  assign extra = block.settings[key]
-                  if extra != blank
-                    assign entry = extra | image_url: width: 1600 | append: '|' | append: extra.aspect_ratio
-                    if variants == ''
-                      assign variants = entry
-                    else
-                      assign variants = variants | append: ',' | append: entry
-                    endif
-                  endif
-                endfor
-                if variants == '' and block.settings.builtin == 'zen-japan' and block.settings.image == blank and product == blank
-                  assign zen_files = 'padlore-design-zen-japan-r97.webp|0.97,padlore-design-zen-japan-r154.webp|1.54,padlore-design-zen-japan-r182.webp|1.82,padlore-design-zen-japan-r230.webp|2.30,padlore-design-zen-japan-r282.webp|2.82,padlore-design-zen-japan.webp|3.00,padlore-design-zen-japan-r336.webp|3.36' | split: ','
-                  for f in zen_files
-                    assign f_parts = f | split: '|'
-                    assign entry = f_parts[0] | asset_url | append: '|' | append: f_parts[1]
-                    if variants == ''
-                      assign variants = entry
-                    else
-                      assign variants = variants | append: ',' | append: entry
-                    endif
-                  endfor
-                endif
-              -%}
-              {%- if design_url != blank -%}
-                <span
-                  class="padlore-sg__art{% if design_index == 0 %} is-on{% endif %}"
-                  style="background-image: url('{{ design_url }}');"
-                  data-sg-variants="{{ variants | escape }}"
-                  data-sg-art="{{ design_index }}"
-                ></span>
-                {%- assign design_index = design_index | plus: 1 -%}
-              {%- endif -%}
-            {%- endfor -%}
+            {%- render 'padlore-sg-designs', blocks: section.blocks, mode: 'art', default_family: section.settings.default_family -%}
           </div>
           <div class="padlore-sg__item padlore-sg__keyboard" data-sg-keyboard>
             <img src="{{ 'padlore-sg-kb.webp' | asset_url }}" alt="" width="1100" height="327" loading="lazy">
@@ -132,36 +77,21 @@
           <p class="padlore-sg__subheading">{{ section.settings.subheading | escape }}</p>
         {%- endif -%}
 
-        {%- if design_index > 1 -%}
+        {%- capture design_count -%}{%- render 'padlore-sg-designs', blocks: section.blocks, mode: 'count', default_family: section.settings.default_family -%}{%- endcapture -%}
+        {%- capture family_tabs -%}{%- render 'padlore-sg-designs', blocks: section.blocks, mode: 'tabs', default_family: section.settings.default_family -%}{%- endcapture -%}
+        {%- assign design_count = design_count | strip | plus: 0 -%}
+
+        {%- if family_tabs != blank -%}
+          <p class="padlore-sg__label-title" id="PadloreSgFamilies-{{ section.id }}">{{ section.settings.family_label | escape }}</p>
+          <div class="padlore-sg__families" role="group" aria-labelledby="PadloreSgFamilies-{{ section.id }}">
+            {{- family_tabs -}}
+          </div>
+        {%- endif -%}
+
+        {%- if design_count > 1 -%}
           <p class="padlore-sg__label-title" id="PadloreSgDesigns-{{ section.id }}">{{ section.settings.design_label | escape }}</p>
           <div class="padlore-sg__designs" role="group" aria-labelledby="PadloreSgDesigns-{{ section.id }}">
-            {%- assign design_index = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- liquid
-                assign product = block.settings.product
-                assign design_url = blank
-                if block.settings.image != blank
-                  assign design_url = block.settings.image | image_url: width: 200
-                elsif product != blank and product.media.size > 0
-                  assign design_url = product.media.last.preview_image | image_url: width: 200
-                elsif block.settings.builtin == 'zen-japan'
-                  assign design_url = 'padlore-design-zen-japan.webp' | asset_url
-                endif
-                assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
-              -%}
-              {%- if design_url != blank -%}
-                <button
-                  type="button"
-                  class="padlore-sg__design"
-                  style="background-image: url('{{ design_url }}');"
-                  data-sg-design="{{ design_index }}"
-                  aria-pressed="{% if design_index == 0 %}true{% else %}false{% endif %}"
-                  aria-label="{{ design_name | escape }}"
-                  {{ block.shopify_attributes }}
-                ></button>
-                {%- assign design_index = design_index | plus: 1 -%}
-              {%- endif -%}
-            {%- endfor -%}
+            {%- render 'padlore-sg-designs', blocks: section.blocks, mode: 'thumb', default_family: section.settings.default_family -%}
           </div>
         {%- endif -%}
 
@@ -304,6 +234,18 @@
       "id": "subheading",
       "label": "Subheading",
       "default": "From compact mouse pads to full desk mats. Find the size that works for your space."
+    },
+    {
+      "type": "text",
+      "id": "family_label",
+      "label": "Family label",
+      "default": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "default_family",
+      "label": "Family name for designs without one",
+      "default": "PADLORE"
     },
     {
       "type": "text",
@@ -480,6 +422,24 @@
   ],
   "blocks": [
     {
+      "type": "family",
+      "name": "Family (collection)",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Every product of this collection becomes a design (up to 12). Its LAST image must be the flat print design."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Family name",
+          "info": "Leave empty to use the collection's name."
+        }
+      ]
+    },
+    {
       "type": "design",
       "name": "Design",
       "settings": [
@@ -540,6 +500,12 @@
           "type": "text",
           "id": "title",
           "label": "Name (for screen readers)"
+        },
+        {
+          "type": "text",
+          "id": "family",
+          "label": "Family",
+          "info": "Groups designs (e.g. Zen Japan). Designs with the same family are shown together."
         }
       ]
     }

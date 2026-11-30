@@ -1,0 +1,150 @@
+{% comment %}
+  PADLORE — designs of the size guide, grouped by family.
+  Rendered three times by sections/padlore-size-guide.liquid with the same
+  blocks, so design and family indexes always match:
+    mode: 'art'   → one layer per design on the mat
+    mode: 'thumb' → one thumbnail button per design
+    mode: 'tabs'  → one button per family (only when there are 2+ families)
+
+  Design sources, per block:
+    · "family" block → every product of a collection (up to 12); the design is
+      the product's LAST image (the flat print design). Family = collection title
+      (or the block's label).
+    · "design" block → one design: block image, else product's last image, else
+      the design included in the theme. Family = the block's "Family" field.
+
+  Usage: {% render 'padlore-sg-designs', blocks: section.blocks, mode: 'art', default_family: '…' %}
+{% endcomment %}
+
+{%- liquid
+  assign families = ''
+  assign design_index = 0
+-%}
+
+{%- for block in blocks -%}
+  {%- liquid
+    if block.type == 'family'
+      assign source = block.settings.collection.products | slice: 0, 12
+      assign fam = block.settings.label | default: block.settings.collection.title
+    else
+      assign source = '1' | split: ','
+      assign fam = block.settings.family | default: default_family
+    endif
+    assign fam = fam | strip | escape
+  -%}
+
+  {%- for item in source -%}
+    {%- liquid
+      assign design_url = blank
+      assign thumb_url = blank
+      assign variants = ''
+      assign design_name = ''
+
+      if block.type == 'family'
+        assign product = item
+        if product.media.size > 0
+          assign design_url = product.media.last.preview_image | image_url: width: 1600
+          assign thumb_url = product.media.last.preview_image | image_url: width: 200
+        endif
+        assign design_name = product.title
+      else
+        assign product = block.settings.product
+        if block.settings.image != blank
+          assign design_url = block.settings.image | image_url: width: 1600
+          assign thumb_url = block.settings.image | image_url: width: 200
+          assign variants = block.settings.image | image_url: width: 1600 | append: '|' | append: block.settings.image.aspect_ratio
+        elsif product != blank and product.media.size > 0
+          assign design_url = product.media.last.preview_image | image_url: width: 1600
+          assign thumb_url = product.media.last.preview_image | image_url: width: 200
+        elsif block.settings.builtin == 'zen-japan'
+          assign design_url = 'padlore-design-zen-japan.webp' | asset_url
+          assign thumb_url = design_url
+          assign zen_files = 'padlore-design-zen-japan-r97.webp|0.97,padlore-design-zen-japan-r154.webp|1.54,padlore-design-zen-japan-r182.webp|1.82,padlore-design-zen-japan-r230.webp|2.30,padlore-design-zen-japan-r282.webp|2.82,padlore-design-zen-japan.webp|3.00,padlore-design-zen-japan-r336.webp|3.36' | split: ','
+          for f in zen_files
+            assign f_parts = f | split: '|'
+            assign entry = f_parts[0] | asset_url | append: '|' | append: f_parts[1]
+            if variants == ''
+              assign variants = entry
+            else
+              assign variants = variants | append: ',' | append: entry
+            endif
+          endfor
+        endif
+        if block.settings.image != blank
+          for n in (2..6)
+            assign key = 'image_' | append: n
+            assign extra = block.settings[key]
+            if extra != blank
+              assign entry = extra | image_url: width: 1600 | append: '|' | append: extra.aspect_ratio
+              assign variants = variants | append: ',' | append: entry
+            endif
+          endfor
+        endif
+        assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
+      endif
+    -%}
+
+    {%- if design_url != blank -%}
+      {%- liquid
+        # family index (families in order of first appearance)
+        assign fam_list = families | split: '§'
+        assign fam_index = -1
+        for f in fam_list
+          if f == fam
+            assign fam_index = forloop.index0
+          endif
+        endfor
+        if fam_index == -1
+          assign fam_index = fam_list.size
+          if families == ''
+            assign families = fam
+          else
+            assign families = families | append: '§' | append: fam
+          endif
+        endif
+      -%}
+
+      {%- case mode -%}
+        {%- when 'art' -%}
+          <span
+            class="padlore-sg__art{% if design_index == 0 %} is-on{% endif %}"
+            style="background-image: url('{{ design_url }}');"
+            data-sg-variants="{{ variants | escape }}"
+            data-sg-art="{{ design_index }}"
+          ></span>
+        {%- when 'thumb' -%}
+          <button
+            type="button"
+            class="padlore-sg__design"
+            style="background-image: url('{{ thumb_url }}');"
+            data-sg-design="{{ design_index }}"
+            data-sg-family="{{ fam_index }}"
+            aria-pressed="{% if design_index == 0 %}true{% else %}false{% endif %}"
+            aria-label="{{ design_name | escape }}"
+            title="{{ design_name | escape }}"
+            {% if fam_index != 0 %}hidden{% endif %}
+            {{ block.shopify_attributes }}
+          ></button>
+      {%- endcase -%}
+      {%- assign design_index = design_index | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- if mode == 'tabs' -%}
+  {%- assign fam_list = families | split: '§' -%}
+  {%- if fam_list.size > 1 -%}
+    {%- for f in fam_list -%}
+      <button
+        type="button"
+        class="padlore-sg__size padlore-sg__family"
+        data-sg-family-tab="{{ forloop.index0 }}"
+        aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+      >
+        {{- f -}}
+      </button>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if mode == 'count' -%}{{ design_index }}{%- endif -%}

@@ -464,3 +464,10 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   réglage Sizes), sélecteur « My desk » 120/140/160/180 cm, tableau « All
   sizes » (ce qui tient sur chaque taille ; un clic affiche la taille sur le
   bureau), bouton « Shop all mats ». Jusqu'à 12 designs.
+- Size guide : **choix en deux niveaux** — « Collection » (famille) puis
+  « Design ». Deux types de blocs : « Family (collection) » (tous les produits
+  d'une collection Shopify, jusqu'à 12, dernière image = design à plat) et
+  « Design » (un design, avec un champ « Family »). Logique dans
+  `snippets/padlore-sg-designs.liquid` (rendu 3 fois : calques, vignettes,
+  onglets de familles). La page Size Guide contient pour l'instant Zen Japan
+  (Fuji Blossom + Kyoto Mist) et Monochrome Flow (Silent Forest).

@@ -112,6 +112,24 @@
       });
     });
 
+    // Families: show only the designs of the chosen family, select its first one.
+    var familyTabs = section.querySelectorAll('[data-sg-family-tab]');
+    familyTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var family = tab.dataset.sgFamilyTab;
+        var first = null;
+        familyTabs.forEach(function (t) {
+          t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
+        });
+        designs.forEach(function (d) {
+          var inFamily = d.dataset.sgFamily === family;
+          d.hidden = !inFamily;
+          if (inFamily && !first) first = d;
+        });
+        if (first) setDesign(first);
+      });
+    });
+
     desks.forEach(function (b) {
       b.addEventListener('click', function () {
         deskW = parseFloat(b.dataset.sgDesk);
