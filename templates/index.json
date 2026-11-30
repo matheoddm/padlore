@@ -264,7 +264,8 @@
         "color_scheme": "scheme-1",
         "surround_scheme": "scheme-3",
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "default_size": "80x30"
       }
     }
   },

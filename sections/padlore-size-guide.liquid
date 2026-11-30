@@ -29,6 +29,16 @@
 
 {%- liquid
   assign size_lines = section.settings.sizes | newline_to_br | split: '<br />'
+  assign default_size = section.settings.default_size | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' '
+
+  # Is the default size in the list? If not, the first size is selected.
+  assign default_found = false
+  for line in size_lines
+    assign key = line | strip | split: '|' | first | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' '
+    if key == default_size
+      assign default_found = true
+    endif
+  endfor
 -%}
 
 <div class="padlore-sg-frame padlore-sg-frame--{{ section.settings.layout }} color-{{ section.settings.surround_scheme }} gradient">
@@ -123,6 +133,13 @@
               assign w = dims[0] | strip | plus: 0
               assign h = dims[1] | strip | plus: 0
               assign tag = parts[1] | strip
+              assign key = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' '
+              assign is_default = false
+              if default_found and key == default_size
+                assign is_default = true
+              elsif default_found == false and first_size
+                assign is_default = true
+              endif
             -%}
             {%- if w > 0 and h > 0 -%}
               <button
@@ -131,7 +148,7 @@
                 data-sg-size
                 data-w="{{ w }}"
                 data-h="{{ h }}"
-                aria-pressed="{% if first_size %}true{% else %}false{% endif %}"
+                aria-pressed="{% if is_default %}true{% else %}false{% endif %}"
               >
                 <span class="padlore-sg__size-dim">{{ w }} × {{ h }}</span>
                 {%- if tag != blank -%}<span class="padlore-sg__size-tag">{{ tag | escape }}</span>{%- endif -%}
@@ -195,6 +212,13 @@
       "label": "Sizes",
       "info": "One per line, width x height in cm, then an optional label. Example: 80x30 | Desk mat",
       "default": "30x25 | Mouse pad\n80x30 | Desk mat\n90x40 | Large\n120x57 | Full desk"
+    },
+    {
+      "type": "text",
+      "id": "default_size",
+      "label": "Size shown first",
+      "info": "Must be one of the sizes above, e.g. 80x30.",
+      "default": "80x30"
     },
     {
       "type": "text",

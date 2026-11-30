@@ -402,3 +402,5 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   (fonds en damier retirés). Script : `assets/padlore-size-guide.js`.
   Bouton vers `/pages/size-guide`. Prévu ensuite : la même chose en page
   complète (tous les designs, 30 tailles).
+- « Find your fit. » : taille affichée par défaut = **80 × 30** (réglage « Size
+  shown first » ; si la taille n'est pas dans la liste, la première est prise).
