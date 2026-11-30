@@ -170,8 +170,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 1. FAQ « Good to know. » (accordéon, 3 questions, aucun délai inventé).
 2. Pied de page et finalisation de l'accueil (phase 5 : liens, réseaux et
    paiements réels seulement, retrait newsletter, accessibilité, SEO, perf).
-3. ~~Page complète « Size Guide »~~ : modèle `templates/page.size-guide.json`
-   créé le 30/11/2026 (à valider sur la boutique).
+3. ~~Page complète « Size Guide »~~ : ✅ validée le 30/11/2026
+   (`templates/page.size-guide.json`, lien « Size Guide » ajouté au menu).
 4. Section « Pourquoi PADLORE » (reportée : attend la confirmation fournisseur
    sur bords cousus et base caoutchouc 2 mm ; idée : raconter l'origine du nom).
 5. Logo et favicon ; pages produit et collection ; produit modèle 30 tailles
@@ -197,8 +197,9 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : le fondateur crée la page « Size Guide » (modèle
-`page.size-guide`) et la vérifie ; puis FAQ, puis pied de page.
+**Prochaine étape** : FAQ « Good to know. » (proposer avant de coder ; délais
+de livraison à fournir par le fondateur, sinon réponse générale), puis pied
+de page (phase 5).
 
 ## Feuille de route
 
