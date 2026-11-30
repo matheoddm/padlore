@@ -58,6 +58,24 @@ officiel **Dawn 16.1.1** de Shopify (licence MIT, voir `LICENSE.md`).
 Fichiers du style : `assets/padlore.css` (couche PADLORE au-dessus de
 `base.css`) et `config/settings_data.json` (couleurs, arrondis).
 
+## Direction artistique (validée)
+
+« **Premium editorial lifestyle** », avec une légère touche gaming, jamais
+l'inverse : la cible inclut télétravailleurs, créatifs, étudiants et amateurs
+de beaux espaces de travail. Référence d'équilibre photo / typographie /
+espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
+- Alternance sombre / clair : sections claires en **feuille arrondie posée sur
+  la surface noire continue** (« le tapis sur le bureau »), sans dégradés
+  artificiels ni vagues décoratives.
+- Une seule section « forte » par écran ; violet = accent (boutons, liens,
+  petits traits), pas un décor ; pas de surtitre ; pas de lettres en contour.
+- Animations : apparition douce une seule fois, survols discrets réservés aux
+  vrais pointeurs, équivalent au défilement sur téléphone, toujours
+  `prefers-reduced-motion`. Aucune bibliothèque JS.
+- Marges latérales téléphone : 24 px partout.
+- Interdits commerciaux : faux avis, faux chiffres, fausse urgence, promesses
+  non confirmées (livraison, caractéristiques, certifications).
+
 ## Boutique Shopify
 
 - Boutique de **développement** (gratuite, programme Shopify Partners) :
@@ -124,40 +142,62 @@ Fichiers du style : `assets/padlore.css` (couche PADLORE au-dessus de
   européennes ajoutées plus tard avec l'application gratuite
   Translate & Adapt (Shopify).
 
-## 📍 Point de reprise (mis à jour le 23/11/2026, fin de session)
+## 📍 Point de reprise (mis à jour le 30/11/2026)
 
-**Ordre actuel de la page d'accueil** (`templates/index.json`) :
-hero (noir) → index éditorial en feuille blanc cassé → collections (noir) →
-« The edit. » en feuille blanc cassé → « Make it yours. » (noir) → pied de page Dawn.
+**Page d'accueil actuelle** (`templates/index.json`), de haut en bas :
 
-**Vérifications de fin de session** : `shopify theme check` 0 erreur (9
-avertissements d'origine Dawn) ; JSON, JavaScript et CSS valides ; tous les
-fichiers référencés présents ; simulation pleine page à 360, 390, 820, 1280 et
-1920 px, avec et sans animations : pas de débordement horizontal, un seul H1,
-aucun élément resté invisible, aucune erreur JavaScript. Les deux
-enregistrements automatiques de Shopify de la journée ont été contrôlés (le
-seul fichier écrasé a été restauré).
+| # | Section (fichier) | Fond | État |
+|---|---|---|---|
+| — | Bandeau + header (`header-group.json`, `sections/header.liquid`) | noir / blanc cassé | ✅ validé |
+| 1 | Hero (`padlore-hero`) | noir | ✅ validé |
+| 2 | Editorial Index « 30 Sizes / 6 Collections / Your Style » (`padlore-reassurance`, feuille posée) | blanc cassé | ✅ validé |
+| 3 | Collections « Find your aesthetic. » (`padlore-collections`) | noir | ✅ validé |
+| 4 | « Featured designs. » (`padlore-products`, feuille posée) | blanc cassé | ✅ validé |
+| 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
+| 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ⏳ à valider |
+| — | FAQ « Good to know. » | noir | ❌ à faire |
+| — | Pied de page (Dawn, avec newsletter à retirer) | — | ❌ phase 5 |
 
-**En attente de réponse du fondateur**
-1. ~~Validation de la phase 3~~ : validée le 25/11/2026.
-2. ~~Marge de 24 px sur les boutons du hero~~ : faite (25/11/2026).
+**Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
+couleurs, boutons) ; header avec trait violet et logo texte ; hero avec images
+ordinateur/téléphone ; index éditorial ; grille de 4 collections ; vitrine de
+4 produits (prix Shopify réels, barre « View design », pastille « 30 Sizes »,
+carte active sur téléphone) ; présentation de la personnalisation ; aperçu des
+tailles réaliste (bureau IA 160 × 80 cm, tapis à l'échelle, clavier/souris
+par-dessus, choix du design et de la taille, plusieurs formats par design).
+
+**Fonctionnalités restantes** (dans l'ordre prévu)
+1. FAQ « Good to know. » (accordéon, 3 questions, aucun délai inventé).
+2. Pied de page et finalisation de l'accueil (phase 5 : liens, réseaux et
+   paiements réels seulement, retrait newsletter, accessibilité, SEO, perf).
+3. Page complète « Size Guide » (même outil, tous les designs, 30 tailles).
+4. Section « Pourquoi PADLORE » (reportée : attend la confirmation fournisseur
+   sur bords cousus et base caoutchouc 2 mm ; idée : raconter l'origine du nom).
+5. Logo et favicon ; pages produit et collection ; produit modèle 30 tailles
+   (CSV) ; configurateur « Customize Your Mat » (import, aperçu 2D, fichier
+   conservé dans la commande) ; livraison par pays et devises (passer en EUR) ;
+   pages légales ; page About.
+
+**Problèmes connus / points d'attention**
+- Images provisoires : hero (design IA), formats Zen Japan découpés d'une
+  planche ChatGPT (≈ 550–750 px : aperçu seulement, pas d'impression).
+- Contraste du blanc sur `#8B5CF6` : 4,2:1 (choix assumé).
+- Prix affichés en USD tant que la devise principale n'est pas changée.
+- Le design s'adapte au format par recadrage : à aligner avec la façon dont le
+  fournisseur imprime chaque taille (résolution, un fichier par format ?).
+- Shopify refuse les schémas avec `"default": ""` (fichier non synchronisé) :
+  toujours vérifier le journal « padlore/main ⌄ » après un envoi.
 
 **À faire par le fondateur dans Shopify**
-- Créer la page « Size Guide » et la relier à la ligne « 30 Sizes » de l'index.
-- Créer les 6 collections (images verticales ≥ 1200 px, point focal sur le
-  tapis) et relier les 4 cartes de l'accueil.
-- Ajouter une image à « Make it yours. » (tapis personnalisé sur un bureau, 4:3).
-- Ajouter d'autres produits (3 de plus pour remplir « The edit. »).
-- Toujours attendre 2 minutes après un push de Claude avant d'enregistrer dans
-  l'éditeur.
+- Créer les pages « Size Guide » (bouton de « Find your fit. » et ligne
+  « 30 Sizes ») ; créer les 6 collections et relier les 4 cartes.
+- Ajouter des produits (4 pour « Featured designs. ») et, pour chaque design,
+  le design à plat (+ autres formats) dans « Find your fit. ».
+- Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
+- Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaines étapes de Claude**
-1. Phase 4 : proposer deux directions pour « Pourquoi PADLORE », l'aperçu du
-   guide des tailles et la FAQ (3 questions, sans délais inventés).
-2. Phase 5 : pied de page (retirer la newsletter Dawn, liens, réseaux et
-   paiements réels), accessibilité, performance, SEO.
-3. Plus tard : produit modèle avec les 30 tailles (CSV), devise principale en
-   EUR, logo et favicon, pages produit et collection, configurateur.
+**Prochaine étape** : valider « Find your fit. », puis la FAQ (proposer avant
+de coder), puis le pied de page.
 
 ## Feuille de route
 
