@@ -275,6 +275,46 @@
         "padding_bottom": 64,
         "default_size": "80x30"
       }
+    },
+    "padlore_faq": {
+      "type": "padlore-faq",
+      "blocks": {
+        "q_shipping": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Every PADLORE mat is printed to order. Please allow 2–5 business days for production. Once shipped, delivery usually takes:</p><ul><li>United Kingdom: 6–9 days</li><li>United States &amp; Canada: 10–15 days</li><li>Australia &amp; New Zealand: 7–12 days</li><li>European Union: 7–12 days</li></ul><p>Delivery times may vary during busy periods or customs checks.</p>"
+          }
+        },
+        "q_upload": {
+          "type": "question",
+          "settings": {
+            "question": "Can I upload my own design?",
+            "answer": "<p>Yes. Upload a JPG or PNG, choose your size, and we print your image on your mat.</p>"
+          }
+        },
+        "q_size": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Our <a href=\"/pages/size-guide\" title=\"Size Guide\">size guide</a> shows every size on a desk, to scale, so you can see exactly what fits your space.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_shipping",
+        "q_upload",
+        "q_size"
+      ],
+      "settings": {
+        "heading": "Good to know.",
+        "subheading": "Everything you need before choosing your mat.",
+        "link_label": "View All FAQs",
+        "open_first": true,
+        "color_scheme": "scheme-3",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
     }
   },
   "order": [
@@ -283,6 +323,7 @@
     "padlore_collections",
     "padlore_products",
     "padlore_customize",
-    "padlore_size_guide"
+    "padlore_size_guide",
+    "padlore_faq"
   ]
 }

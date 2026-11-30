@@ -155,7 +155,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 4 | « Featured designs. » (`padlore-products`, feuille posée) | blanc cassé | ✅ validé |
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
 | 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
-| — | FAQ « Good to know. » | noir | ❌ à faire |
+| 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ⏳ à valider |
 | — | Pied de page (Dawn, avec newsletter à retirer) | — | ❌ phase 5 |
 
 **Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
@@ -167,7 +167,7 @@ tailles réaliste (bureau IA 160 × 80 cm, tapis à l'échelle, clavier/souris
 par-dessus, choix du design et de la taille, plusieurs formats par design).
 
 **Fonctionnalités restantes** (dans l'ordre prévu)
-1. FAQ « Good to know. » (accordéon, 3 questions, aucun délai inventé).
+1. ~~FAQ « Good to know. »~~ : faite le 30/11/2026 (à valider).
 2. Pied de page et finalisation de l'accueil (phase 5 : liens, réseaux et
    paiements réels seulement, retrait newsletter, accessibilité, SEO, perf).
 3. ~~Page complète « Size Guide »~~ : ✅ validée le 30/11/2026
@@ -197,9 +197,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : FAQ « Good to know. » (proposer avant de coder ; délais
-de livraison à fournir par le fondateur, sinon réponse générale), puis pied
-de page (phase 5).
+**Prochaine étape** : valider la FAQ, puis pied de page (phase 5, logo blanc
+prêt : `assets/padlore-logo-light.png`).
 
 ## Feuille de route
 
@@ -479,3 +478,13 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   `assets/padlore-favicon.png` + `padlore-apple-touch-icon.png` (icône violette).
   Ils s'affichent automatiquement ; un logo ou un favicon choisi dans l'éditeur
   Shopify les remplace.
+- **FAQ « Good to know. »** (`padlore-faq`, 30/11/2026) : accordéon natif
+  (`details`), une seule question ouverte à la fois, réponses en texte riche,
+  données structurées FAQPage pour Google. Lien « View All FAQs » masqué tant
+  qu'aucune page FAQ n'existe.
+- **Délais confirmés par le fournisseur (30/11/2026)** — livraison après
+  expédition : Royaume-Uni 6–9 j ; États-Unis/Canada 10–15 j ; Australie/
+  Nouvelle-Zélande 7–12 j ; UE 7–12 j ; Japon/Corée 4–6 j ; Moyen-Orient
+  10–15 j ; Amérique du Sud 10 j à 1 mois. Préparation annoncée : **2 à 5 jours
+  ouvrés** (fabrication 2–3 j + passage de commande). Point ouvert : le
+  fournisseur mentionne 3 pays exigeant un EPR coûteux (pays à identifier).

@@ -1,0 +1,198 @@
+{% comment %}
+  PADLORE — FAQ ("Good to know.")
+  - Heading and optional link on the left, questions on the right.
+  - Native <details>/<summary> accordion (keyboard and screen-reader friendly);
+    opening a question closes the others (assets/padlore-faq.js, optional).
+  - Answers are rich text, editable in the theme editor. Only confirmed facts.
+  - FAQPage structured data is added for search engines.
+{% endcomment %}
+
+{{ 'section-padlore-faq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'padlore-faq.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #PadloreFaq-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.65 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.65 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #PadloreFaq-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign heading = section.settings.heading | escape
+  assign accent = section.settings.heading_accent | strip | escape
+  if accent != blank and heading contains accent
+    assign accent_html = '<span class="padlore-faq__accent">' | append: accent | append: '</span>'
+    assign heading = heading | replace_first: accent, accent_html
+  endif
+-%}
+
+<div id="PadloreFaq-{{ section.id }}" class="padlore-faq color-{{ section.settings.color_scheme }} gradient" data-padlore-faq>
+  <div class="padlore-faq__inner page-width">
+    <div class="padlore-faq__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="padlore-faq__heading">{{ heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="padlore-faq__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="padlore-faq__link">
+          {{- section.settings.link_label | escape -}}
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="padlore-faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank -%}
+          <details
+            class="padlore-faq__item"
+            {% if forloop.first and section.settings.open_first %}open{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary class="padlore-faq__question">
+              <span>{{ block.settings.question | escape }}</span>
+              <span class="padlore-faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="padlore-faq__answer rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign first_entry = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.question != blank and block.settings.answer != blank -%}
+            {%- unless first_entry -%},{%- endunless -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
+            }
+            {%- assign first_entry = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PADLORE FAQ",
+  "tag": "section",
+  "class": "section section-padlore-faq",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good to know."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Word in violet",
+      "info": "Must appear in the heading. Leave empty for none."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Everything you need before choosing your mat."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "View All FAQs"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Shown only when a link is set (e.g. a future FAQ page)."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open the first question",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 104
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does shipping take?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "info": "Only state facts confirmed by your supplier.",
+          "default": "<p>Answer to the question.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PADLORE FAQ",
+      "blocks": [
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}
