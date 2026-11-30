@@ -32,6 +32,35 @@
       el.style.height = (h / deskH) * 100 + '%';
     }
 
+    // Each design may come in several shapes: show the one closest to the size.
+    var variantSets = [];
+    arts.forEach(function (art) {
+      var list = (art.dataset.sgVariants || '')
+        .split(',')
+        .map(function (entry) {
+          var parts = entry.split('|');
+          return { url: parts[0], ratio: parseFloat(parts[1]) };
+        })
+        .filter(function (v) {
+          return v.url && v.ratio > 0;
+        });
+      variantSets.push({ art: art, list: list, current: null });
+    });
+
+    function pickVariants(ratio) {
+      variantSets.forEach(function (set) {
+        if (!set.list.length) return;
+        var best = set.list[0];
+        set.list.forEach(function (v) {
+          if (Math.abs(Math.log(v.ratio / ratio)) < Math.abs(Math.log(best.ratio / ratio))) best = v;
+        });
+        if (best.url !== set.current) {
+          set.current = best.url;
+          set.art.style.backgroundImage = "url('" + best.url + "')";
+        }
+      });
+    }
+
     function setSize(button) {
       var w = parseFloat(button.dataset.w);
       var h = parseFloat(button.dataset.h);
@@ -40,6 +69,7 @@
       var mouseX = deskW / 2 + 36;
       var matX = w < 50 ? mouseX : deskW / 2;
 
+      pickVariants(w / h);
       place(mat, matX, cy, w, h);
       place(keyboard, keyboardX, cy, KEYBOARD[0], KEYBOARD[1]);
       place(mouse, mouseX, cy, MOUSE[0], MOUSE[1]);

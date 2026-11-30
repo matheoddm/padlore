@@ -410,3 +410,10 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   « PADLORE design included in the theme » (utilisée seulement sans produit ni
   image). Remplacé le 30/11/2026 par le vrai design à plat fourni par le
   fondateur (2000 × 667 px).
+- « Find your fit. » : **plusieurs formats par design**. L'aperçu choisit
+  automatiquement l'image dont la proportion est la plus proche de la taille
+  sélectionnée. Zen Japan : 7 formats intégrés au thème
+  (`assets/padlore-design-zen-japan-r97/r154/r182/r230/r282/r336.webp` + le
+  3:1 principal), découpés d'une planche générée par ChatGPT (≈ 550–750 px de
+  large : suffisant pour l'aperçu, pas pour l'impression). Blocs : champs
+  « Format 2 » à « Format 6 » pour les autres designs.

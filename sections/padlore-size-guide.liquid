@@ -68,10 +68,43 @@
                 endif
                 assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
               -%}
+              {%- liquid
+                # Other formats of the same design: the preview picks the one whose
+                # shape is closest to the selected size.
+                assign variants = ''
+                if block.settings.image != blank
+                  assign variants = block.settings.image | image_url: width: 1600 | append: '|' | append: block.settings.image.aspect_ratio
+                endif
+                for n in (2..6)
+                  assign key = 'image_' | append: n
+                  assign extra = block.settings[key]
+                  if extra != blank
+                    assign entry = extra | image_url: width: 1600 | append: '|' | append: extra.aspect_ratio
+                    if variants == ''
+                      assign variants = entry
+                    else
+                      assign variants = variants | append: ',' | append: entry
+                    endif
+                  endif
+                endfor
+                if variants == '' and block.settings.builtin == 'zen-japan' and block.settings.image == blank and product == blank
+                  assign zen_files = 'padlore-design-zen-japan-r97.webp|0.97,padlore-design-zen-japan-r154.webp|1.54,padlore-design-zen-japan-r182.webp|1.82,padlore-design-zen-japan-r230.webp|2.30,padlore-design-zen-japan-r282.webp|2.82,padlore-design-zen-japan.webp|3.00,padlore-design-zen-japan-r336.webp|3.36' | split: ','
+                  for f in zen_files
+                    assign f_parts = f | split: '|'
+                    assign entry = f_parts[0] | asset_url | append: '|' | append: f_parts[1]
+                    if variants == ''
+                      assign variants = entry
+                    else
+                      assign variants = variants | append: ',' | append: entry
+                    endif
+                  endfor
+                endif
+              -%}
               {%- if design_url != blank -%}
                 <span
                   class="padlore-sg__art{% if design_index == 0 %} is-on{% endif %}"
                   style="background-image: url('{{ design_url }}');"
+                  data-sg-variants="{{ variants | escape }}"
                   data-sg-art="{{ design_index }}"
                 ></span>
                 {%- assign design_index = design_index | plus: 1 -%}
@@ -324,6 +357,36 @@
           "id": "image",
           "label": "Design image (optional)",
           "info": "Flat design, landscape. Replaces the product's last image."
+        },
+        {
+          "type": "header",
+          "content": "Other formats of this design (optional)",
+          "info": "Same design recomposed in other shapes (square, 3:2, 16:9, 7:3, 8:3…). For each size, the preview shows the closest shape."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Format 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Format 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Format 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_5",
+          "label": "Format 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_6",
+          "label": "Format 6"
         },
         {
           "type": "select",
