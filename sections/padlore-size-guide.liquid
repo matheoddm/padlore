@@ -1,0 +1,314 @@
+{% comment %}
+  PADLORE — Size guide preview ("Find your fit.")
+  - A desk seen from above (AI image, standard 160 × 80 cm), the mat drawn to
+    scale on it, with the keyboard and mouse placed on top.
+  - Designs: the chosen products. The image used on the mat is a block image
+    if set, otherwise the product's LAST image (the flat print design).
+  - Sizes: one per line in the "Sizes" setting ("80x30 | Desk mat").
+  - Without any design: a plain dark mat (no stand-in artwork).
+  - Behaviour in assets/padlore-size-guide.js. Reduced motion: instant changes.
+{% endcomment %}
+
+{{ 'section-padlore-size-guide.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'padlore-size-guide.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'padlore-reveal.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #PadloreSizeGuide-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.65 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.65 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #PadloreSizeGuide-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign size_lines = section.settings.sizes | newline_to_br | split: '<br />'
+-%}
+
+<div class="padlore-sg-frame padlore-sg-frame--{{ section.settings.layout }} color-{{ section.settings.surround_scheme }} gradient">
+  <div
+    id="PadloreSizeGuide-{{ section.id }}"
+    class="padlore-sg color-{{ section.settings.color_scheme }} gradient"
+    data-padlore-sg
+    data-desk-width="{{ section.settings.desk_width }}"
+    data-desk-depth="{{ section.settings.desk_width | divided_by: 2 }}"
+    data-padlore-reveal
+  >
+    <div class="padlore-sg__inner page-width">
+      <div class="padlore-sg__stage">
+        <div class="padlore-sg__scene" style="background-image: url('{{ 'padlore-sg-desk.webp' | asset_url }}');">
+          <div class="padlore-sg__item padlore-sg__mat" data-sg-mat>
+            {%- assign design_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign product = block.settings.product
+                assign design_image = block.settings.image
+                if design_image == blank and product != blank
+                  assign design_image = product.media.last.preview_image
+                endif
+              -%}
+              {%- if design_image != blank -%}
+                <span
+                  class="padlore-sg__art{% if design_index == 0 %} is-on{% endif %}"
+                  style="background-image: url('{{ design_image | image_url: width: 1600 }}');"
+                  data-sg-art="{{ design_index }}"
+                ></span>
+                {%- assign design_index = design_index | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="padlore-sg__item padlore-sg__keyboard" data-sg-keyboard>
+            <img src="{{ 'padlore-sg-kb.webp' | asset_url }}" alt="" width="1100" height="327" loading="lazy">
+          </div>
+          <div class="padlore-sg__item padlore-sg__mouse" data-sg-mouse>
+            <img src="{{ 'padlore-sg-mouse.webp' | asset_url }}" alt="" width="586" height="1100" loading="lazy">
+          </div>
+          <span class="padlore-sg__label" data-sg-label aria-live="polite"></span>
+          <span class="padlore-sg__ref">
+            {{- section.settings.desk_label | escape }} {{ section.settings.desk_width }} × {{ section.settings.desk_width | divided_by: 2 }} cm · to scale
+          </span>
+        </div>
+      </div>
+
+      <div class="padlore-sg__panel">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="padlore-sg__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="padlore-sg__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+
+        {%- if design_index > 1 -%}
+          <p class="padlore-sg__label-title" id="PadloreSgDesigns-{{ section.id }}">{{ section.settings.design_label | escape }}</p>
+          <div class="padlore-sg__designs" role="group" aria-labelledby="PadloreSgDesigns-{{ section.id }}">
+            {%- assign design_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign product = block.settings.product
+                assign design_image = block.settings.image
+                if design_image == blank and product != blank
+                  assign design_image = product.media.last.preview_image
+                endif
+                assign design_name = block.settings.title | default: product.title
+              -%}
+              {%- if design_image != blank -%}
+                <button
+                  type="button"
+                  class="padlore-sg__design"
+                  style="background-image: url('{{ design_image | image_url: width: 200 }}');"
+                  data-sg-design="{{ design_index }}"
+                  aria-pressed="{% if design_index == 0 %}true{% else %}false{% endif %}"
+                  aria-label="{{ design_name | escape }}"
+                  {{ block.shopify_attributes }}
+                ></button>
+                {%- assign design_index = design_index | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <p class="padlore-sg__label-title" id="PadloreSgSizes-{{ section.id }}">{{ section.settings.size_label | escape }}</p>
+        <div class="padlore-sg__sizes" role="group" aria-labelledby="PadloreSgSizes-{{ section.id }}">
+          {%- assign first_size = true -%}
+          {%- for line in size_lines -%}
+            {%- liquid
+              assign parts = line | strip | split: '|'
+              assign dims = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | split: 'x'
+              assign w = dims[0] | strip | plus: 0
+              assign h = dims[1] | strip | plus: 0
+              assign tag = parts[1] | strip
+            -%}
+            {%- if w > 0 and h > 0 -%}
+              <button
+                type="button"
+                class="padlore-sg__size"
+                data-sg-size
+                data-w="{{ w }}"
+                data-h="{{ h }}"
+                aria-pressed="{% if first_size %}true{% else %}false{% endif %}"
+              >
+                <span class="padlore-sg__size-dim">{{ w }} × {{ h }}</span>
+                {%- if tag != blank -%}<span class="padlore-sg__size-tag">{{ tag | escape }}</span>{%- endif -%}
+              </button>
+              {%- assign first_size = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="button button--primary padlore-sg__button">
+            {{- section.settings.button_label | escape -}}
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PADLORE Size Guide",
+  "tag": "section",
+  "class": "section section-padlore-size-guide",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your fit."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "From compact mouse pads to full desk mats. Find the size that works for your space."
+    },
+    {
+      "type": "text",
+      "id": "design_label",
+      "label": "Design label",
+      "default": "Design"
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Size label",
+      "default": "Size"
+    },
+    {
+      "type": "textarea",
+      "id": "sizes",
+      "label": "Sizes",
+      "info": "One per line, width x height in cm, then an optional label. Example: 80x30 | Desk mat",
+      "default": "30x25 | Mouse pad\n80x30 | Desk mat\n90x40 | Large\n120x57 | Full desk"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore the Size Guide"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Desk"
+    },
+    {
+      "type": "range",
+      "id": "desk_width",
+      "min": 120,
+      "max": 200,
+      "step": 10,
+      "unit": "cm",
+      "label": "Desk width shown",
+      "info": "The desk image is 2:1. Standard desk: 160 × 80 cm.",
+      "default": 160
+    },
+    {
+      "type": "text",
+      "id": "desk_label",
+      "label": "Desk caption",
+      "default": "Desk"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "sheet", "label": "Sheet resting on the dark background" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "sheet"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "surround_scheme",
+      "label": "Background around the sheet",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "design",
+      "name": "Design",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Its LAST image is used on the mat: make it the flat print design."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Design image (optional)",
+          "info": "Flat design, landscape. Replaces the product's last image."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name (for screen readers)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PADLORE Size Guide",
+      "blocks": [
+        { "type": "design" },
+        { "type": "design" },
+        { "type": "design" }
+      ]
+    }
+  ]
+}
+{% endschema %}

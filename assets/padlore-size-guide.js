@@ -1,0 +1,89 @@
+/*
+  PADLORE — Size guide preview
+  Places the mat (to scale), the keyboard and the mouse on the desk image, and
+  switches design and size when the buttons are pressed.
+  Real sizes (cm): full-size keyboard 44 × 13.1, mouse 6.4 × 12.
+  Mouse pads (narrower than 50 cm) sit under the mouse, like on a real desk.
+*/
+(function () {
+  var KEYBOARD = [44, 13.1];
+  var MOUSE = [6.4, 12];
+  var CENTER_Y = 0.58; // vertical position of the mat on the desk (share of depth)
+
+  function init(section) {
+    if (section.dataset.sgReady) return;
+    section.dataset.sgReady = 'true';
+
+    var deskW = parseFloat(section.dataset.deskWidth) || 160;
+    var deskH = parseFloat(section.dataset.deskDepth) || deskW / 2;
+    var mat = section.querySelector('[data-sg-mat]');
+    var keyboard = section.querySelector('[data-sg-keyboard]');
+    var mouse = section.querySelector('[data-sg-mouse]');
+    var label = section.querySelector('[data-sg-label]');
+    var sizes = section.querySelectorAll('[data-sg-size]');
+    var designs = section.querySelectorAll('[data-sg-design]');
+    var arts = section.querySelectorAll('[data-sg-art]');
+
+    function place(el, cx, cy, w, h) {
+      if (!el) return;
+      el.style.left = (cx / deskW) * 100 + '%';
+      el.style.top = (cy / deskH) * 100 + '%';
+      el.style.width = (w / deskW) * 100 + '%';
+      el.style.height = (h / deskH) * 100 + '%';
+    }
+
+    function setSize(button) {
+      var w = parseFloat(button.dataset.w);
+      var h = parseFloat(button.dataset.h);
+      var cy = CENTER_Y * deskH;
+      var keyboardX = deskW / 2 - 8;
+      var mouseX = deskW / 2 + 36;
+      var matX = w < 50 ? mouseX : deskW / 2;
+
+      place(mat, matX, cy, w, h);
+      place(keyboard, keyboardX, cy, KEYBOARD[0], KEYBOARD[1]);
+      place(mouse, mouseX, cy, MOUSE[0], MOUSE[1]);
+      if (label) label.textContent = w + ' × ' + h + ' cm';
+
+      sizes.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+      });
+    }
+
+    function setDesign(button) {
+      var index = button.dataset.sgDesign;
+      arts.forEach(function (art) {
+        art.classList.toggle('is-on', art.dataset.sgArt === index);
+      });
+      designs.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+      });
+    }
+
+    sizes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        setSize(b);
+      });
+    });
+    designs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        setDesign(b);
+      });
+    });
+
+    var start = section.querySelector('[data-sg-size][aria-pressed="true"]') || sizes[0];
+    if (start) setSize(start);
+  }
+
+  function startAll() {
+    document.querySelectorAll('[data-padlore-sg]').forEach(init);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startAll);
+  } else {
+    startAll();
+  }
+
+  document.addEventListener('shopify:section:load', startAll);
+})();

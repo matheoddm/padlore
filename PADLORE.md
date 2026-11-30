@@ -171,7 +171,7 @@ Référence : `CAHIER_DES_CHARGES.md` (cahier des charges officiel V1).
 | Accueil phase 1 | Bandeau d'annonce, header, hero                       | ✅ Validé (23/11/2026) |
 | Accueil phase 2 | Réassurance (index éditorial), 4 collections, raccords | ✅ Validé (23/11/2026) |
 | Accueil phase 3 | 4 produits, section personnalisation                  | ✅ Validé (25/11/2026) |
-| Accueil phase 4 | Guide des tailles, FAQ (« Pourquoi PADLORE » reportée) | ⏭️ Prochaine |
+| Accueil phase 4 | Guide des tailles (fait, à valider), FAQ (à faire) ; « Pourquoi PADLORE » reportée | ⏳ En cours |
 | Accueil phase 5 | Footer et finalisation                                | À faire     |
 | Ensuite | Logo, pages produit/collections, configurateur, livraison/devises (passer en EUR), pages légales | À faire |
 
@@ -391,3 +391,14 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   (en attente de la confirmation fournisseur sur les bords cousus et la base
   caoutchouc 2 mm ; idée : y raconter l'origine du nom). Prochaine étape :
   aperçu du guide des tailles + FAQ (proposer deux directions avant de coder).
+- **« Find your fit. » (section `padlore-size-guide`, 30/11/2026)** : bureau vu
+  de dessus généré par IA (standard 160 × 80 cm, image 2:1), tapis dessiné à
+  l'échelle avec bordure cousue et ombre, clavier (44 × 13,1 cm) et souris
+  (6,4 × 12 cm) détourés posés par-dessus ; un tapis de souris (< 50 cm) se
+  place sous la souris. Le client choisit un **design** (blocs produits : image
+  du bloc, sinon **dernière image du produit = design à plat**) et une **taille**
+  (réglage « Sizes », une par ligne « 80x30 | Desk mat »). Images :
+  `assets/padlore-sg-desk.webp`, `padlore-sg-kb.webp`, `padlore-sg-mouse.webp`
+  (fonds en damier retirés). Script : `assets/padlore-size-guide.js`.
+  Bouton vers `/pages/size-guide`. Prévu ensuite : la même chose en page
+  complète (tous les designs, 30 tailles).

@@ -217,6 +217,44 @@
         "padding_top": 104,
         "padding_bottom": 104
       }
+    },
+    "padlore_size_guide": {
+      "type": "padlore-size-guide",
+      "blocks": {
+        "design_1": {
+          "type": "design",
+          "settings": {}
+        },
+        "design_2": {
+          "type": "design",
+          "settings": {}
+        },
+        "design_3": {
+          "type": "design",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "design_1",
+        "design_2",
+        "design_3"
+      ],
+      "settings": {
+        "heading": "Find your fit.",
+        "subheading": "From compact mouse pads to full desk mats. Find the size that works for your space.",
+        "design_label": "Design",
+        "size_label": "Size",
+        "sizes": "30x25 | Mouse pad\n80x30 | Desk mat\n90x40 | Large\n120x57 | Full desk",
+        "button_label": "Explore the Size Guide",
+        "button_link": "/pages/size-guide",
+        "desk_width": 160,
+        "desk_label": "Desk",
+        "layout": "sheet",
+        "color_scheme": "scheme-1",
+        "surround_scheme": "scheme-3",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
@@ -224,6 +262,7 @@
     "padlore_reassurance",
     "padlore_collections",
     "padlore_products",
-    "padlore_customize"
+    "padlore_customize",
+    "padlore_size_guide"
   ]
 }
