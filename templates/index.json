@@ -233,6 +233,7 @@
           "type": "design",
           "settings": {
             "product": "",
+            "image": "shopify://shop_images/Kyoto_Mist.png",
             "title": ""
           }
         },
