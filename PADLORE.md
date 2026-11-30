@@ -154,7 +154,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 3 | Collections « Find your aesthetic. » (`padlore-collections`) | noir | ✅ validé |
 | 4 | « Featured designs. » (`padlore-products`, feuille posée) | blanc cassé | ✅ validé |
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
-| 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ⏳ à valider |
+| 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
 | — | FAQ « Good to know. » | noir | ❌ à faire |
 | — | Pied de page (Dawn, avec newsletter à retirer) | — | ❌ phase 5 |
 
@@ -196,8 +196,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : valider « Find your fit. », puis la FAQ (proposer avant
-de coder), puis le pied de page.
+**Prochaine étape** : page complète « Size Guide » (30 tailles, tous les
+designs) — plan proposé, en attente d'accord ; puis FAQ, puis pied de page.
 
 ## Feuille de route
 
