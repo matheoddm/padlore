@@ -58,15 +58,20 @@
             {%- for block in section.blocks -%}
               {%- liquid
                 assign product = block.settings.product
-                assign design_image = block.settings.image
-                if design_image == blank and product != blank
-                  assign design_image = product.media.last.preview_image
+                assign design_url = blank
+                if block.settings.image != blank
+                  assign design_url = block.settings.image | image_url: width: 1600
+                elsif product != blank and product.media.size > 0
+                  assign design_url = product.media.last.preview_image | image_url: width: 1600
+                elsif block.settings.builtin == 'zen-japan'
+                  assign design_url = 'padlore-design-zen-japan.webp' | asset_url
                 endif
+                assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
               -%}
-              {%- if design_image != blank -%}
+              {%- if design_url != blank -%}
                 <span
                   class="padlore-sg__art{% if design_index == 0 %} is-on{% endif %}"
-                  style="background-image: url('{{ design_image | image_url: width: 1600 }}');"
+                  style="background-image: url('{{ design_url }}');"
                   data-sg-art="{{ design_index }}"
                 ></span>
                 {%- assign design_index = design_index | plus: 1 -%}
@@ -101,17 +106,21 @@
             {%- for block in section.blocks -%}
               {%- liquid
                 assign product = block.settings.product
-                assign design_image = block.settings.image
-                if design_image == blank and product != blank
-                  assign design_image = product.media.last.preview_image
+                assign design_url = blank
+                if block.settings.image != blank
+                  assign design_url = block.settings.image | image_url: width: 200
+                elsif product != blank and product.media.size > 0
+                  assign design_url = product.media.last.preview_image | image_url: width: 200
+                elsif block.settings.builtin == 'zen-japan'
+                  assign design_url = 'padlore-design-zen-japan.webp' | asset_url
                 endif
-                assign design_name = block.settings.title | default: product.title
+                assign design_name = block.settings.title | default: product.title | default: block.settings.builtin
               -%}
-              {%- if design_image != blank -%}
+              {%- if design_url != blank -%}
                 <button
                   type="button"
                   class="padlore-sg__design"
-                  style="background-image: url('{{ design_image | image_url: width: 200 }}');"
+                  style="background-image: url('{{ design_url }}');"
                   data-sg-design="{{ design_index }}"
                   aria-pressed="{% if design_index == 0 %}true{% else %}false{% endif %}"
                   aria-label="{{ design_name | escape }}"
@@ -315,6 +324,17 @@
           "id": "image",
           "label": "Design image (optional)",
           "info": "Flat design, landscape. Replaces the product's last image."
+        },
+        {
+          "type": "select",
+          "id": "builtin",
+          "label": "PADLORE design included in the theme",
+          "info": "Used only when no product and no image are set.",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "zen-japan", "label": "Zen Japan (banner design)" }
+          ],
+          "default": "none"
         },
         {
           "type": "text",

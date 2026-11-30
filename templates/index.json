@@ -243,9 +243,17 @@
             "product": "",
             "title": ""
           }
+        },
+        "design_zen": {
+          "type": "design",
+          "settings": {
+            "builtin": "zen-japan",
+            "title": "Zen Japan"
+          }
         }
       },
       "block_order": [
+        "design_zen",
         "design_1",
         "design_2",
         "design_3"

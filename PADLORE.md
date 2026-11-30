@@ -404,3 +404,8 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   complète (tous les designs, 30 tailles).
 - « Find your fit. » : taille affichée par défaut = **80 × 30** (réglage « Size
   shown first » ; si la taille n'est pas dans la liste, la première est prise).
+- « Find your fit. » : design **Zen Japan** ajouté (premier de la liste). Il a été
+  extrait de la photo de la bannière et redressé à plat (correction de
+  perspective) : `assets/padlore-design-zen-japan.webp`. Option de bloc
+  « PADLORE design included in the theme » (utilisée seulement sans produit ni
+  image). À remplacer par le vrai fichier d'impression quand il existera.
