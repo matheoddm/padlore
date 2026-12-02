@@ -39,6 +39,8 @@ artistic, customizable mouse pads and desk mats. Slogan: *Your Pad. Your Story.*
 - Shopify **rejects** a section whose schema has `"default": ""` (omit the
   key instead) and keeps the old file silently. `shopify theme check` does not
   catch it. Sync errors are visible in Online Store → Themes → "padlore/main ⌄".
+- Section, block and preset names must be **25 characters max**, or Shopify
+  rejects the file the same silent way.
 - Shopify adds a `/* … */` comment at the top of `templates/*.json` and
   `config/settings_data.json`: strip it before parsing, keep it when writing.
 - Ask the founder to wait ~2 minutes after a push before saving in the editor.
