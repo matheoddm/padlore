@@ -156,7 +156,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
 | 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
 | 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ✅ validé (02/12/2026) |
-| — | Pied de page « Premium Minimalist » (`padlore-footer`, feuille posée, groupe footer) | blanc cassé sur noir | ⏳ intégré, à valider sur la boutique |
+| — | Pied de page « Premium Minimalist » (`padlore-footer`, groupe footer) : feuille arrondie sur noir à l'accueil, pleine largeur claire ailleurs | blanc cassé | ⏳ à valider sur la boutique |
 
 **Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
 couleurs, boutons) ; header avec trait violet et logo texte ; hero avec images
@@ -532,3 +532,13 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   (`padlore.footer.*`, traduisibles). Apparition douce au scroll. Fichiers :
   `sections/padlore-footer.liquid`, `assets/section-padlore-footer.css`,
   `assets/padlore-footer.js`, `sections/footer-group.json`, locales.
+- **Footer finalisé** (02/12/2026) : un seul composant, deux intégrations
+  choisies par modèle de page — feuille arrondie sur fond noir (accueil, et
+  futurs modèles sombres listés dans le réglage « Dark templates ») ; pleine
+  largeur claire avec filet + légère teinte ailleurs (aucune ombre ni cadre).
+  Logo agrandi (160/200 px), espacements réduits, séparateurs limités à 800 px,
+  textes secondaires plus contrastés. Ligne légale : Legal Notice, Terms of
+  Sale, Privacy Policy, Cookie Preferences (politique Shopify ou page du même
+  identifiant ; CGV → repli sur « Terms of service »). Préparation juridique :
+  `LEGAL_PREPARATION.md` (structures, `[À COMPLÉTER]`, `[À VÉRIFIER]`,
+  checklist). Sources officielles inaccessibles depuis la session (réseau).

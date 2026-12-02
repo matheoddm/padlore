@@ -1,6 +1,12 @@
 {% comment %}
   PADLORE — Footer ("Premium Minimalist", validated direction A)
-  An off-white rounded sheet resting on the dark page, everything centered:
+  One global footer, two integrations (same content and settings):
+  - "sheet": an off-white rounded sheet resting on a dark surround (the
+    homepage, which ends with the dark FAQ, and any dark template listed in
+    the settings);
+  - "flat": a full-width light footer with a hairline and a faint tint
+    (light pages: product, collection, size guide, policies...).
+  Everything centered:
   - logo + slogan, then the official social icons (only those with a link
     in Theme settings → Social media);
   - one centered information row, then a quieter legal row;
@@ -29,14 +35,49 @@
 {%- endstyle -%}
 
 {%- liquid
+  # Integration for this page
+  assign footer_mode = section.settings.style_pages
+  if template.name == 'index'
+    assign footer_mode = section.settings.style_home
+  endif
+  assign template_full = template.name
+  if template.suffix != blank
+    assign template_full = template.name | append: '.' | append: template.suffix
+  endif
+  if section.settings.sheet_templates != blank
+    assign sheet_list = section.settings.sheet_templates | split: ','
+    for item in sheet_list
+      assign item_clean = item | strip
+      if item_clean == template_full
+        assign footer_mode = 'sheet'
+      endif
+    endfor
+  endif
+
+  # Legal pages: native Shopify policy first, then a page with that handle
   assign legal_notice_url = blank
+  assign terms_of_sale_url = blank
   for policy in shop.policies
     if policy.url contains 'legal-notice'
       assign legal_notice_url = policy.url
+    elsif policy.url contains 'terms-of-sale'
+      assign terms_of_sale_url = policy.url
     endif
   endfor
   if legal_notice_url == blank and pages['legal-notice'].url != blank
     assign legal_notice_url = pages['legal-notice'].url
+  endif
+  if terms_of_sale_url == blank and pages['terms-of-sale'].url != blank
+    assign terms_of_sale_url = pages['terms-of-sale'].url
+  endif
+  if terms_of_sale_url == blank and shop.terms_of_service != blank
+    assign terms_of_sale_url = shop.terms_of_service.url
+  endif
+  assign privacy_url = blank
+  if shop.privacy_policy != blank
+    assign privacy_url = shop.privacy_policy.url
+  elsif pages['privacy-policy'].url != blank
+    assign privacy_url = pages['privacy-policy'].url
   endif
 
   assign about_url = pages['about'].url
@@ -61,7 +102,7 @@
 
 <div
   id="PadloreFooter-{{ section.id }}"
-  class="padlore-footer-frame color-{{ section.settings.surround_scheme }} gradient"
+  class="padlore-footer-frame padlore-footer-frame--{{ footer_mode }}{% if footer_mode == 'sheet' %} color-{{ section.settings.surround_scheme }} gradient{% endif %}"
 >
   <footer class="padlore-footer color-{{ section.settings.color_scheme }} gradient" data-padlore-reveal>
     <div class="padlore-footer__inner">
@@ -177,14 +218,14 @@
             <li><a href="{{ link.url }}" class="padlore-footer__link padlore-footer__link--small">{{ link.title | escape }}</a></li>
           {%- endfor -%}
         {%- else -%}
-          {%- if shop.privacy_policy != blank -%}
-            <li><a href="{{ shop.privacy_policy.url }}" class="padlore-footer__link padlore-footer__link--small">{{ 'padlore.footer.privacy' | t }}</a></li>
-          {%- endif -%}
-          {%- if shop.terms_of_service != blank -%}
-            <li><a href="{{ shop.terms_of_service.url }}" class="padlore-footer__link padlore-footer__link--small">{{ 'padlore.footer.terms' | t }}</a></li>
-          {%- endif -%}
           {%- if legal_notice_url != blank -%}
             <li><a href="{{ legal_notice_url }}" class="padlore-footer__link padlore-footer__link--small">{{ 'padlore.footer.legal_notice' | t }}</a></li>
+          {%- endif -%}
+          {%- if terms_of_sale_url != blank -%}
+            <li><a href="{{ terms_of_sale_url }}" class="padlore-footer__link padlore-footer__link--small">{{ 'padlore.footer.terms_of_sale' | t }}</a></li>
+          {%- endif -%}
+          {%- if privacy_url != blank -%}
+            <li><a href="{{ privacy_url }}" class="padlore-footer__link padlore-footer__link--small">{{ 'padlore.footer.privacy' | t }}</a></li>
           {%- endif -%}
         {%- endif -%}
       {%- endcapture -%}
@@ -303,12 +344,12 @@
       "type": "link_list",
       "id": "menu_legal",
       "label": "Legal menu",
-      "info": "Optional. Default: Privacy Policy, Terms of Service, Legal Notice — each one only if the policy exists (Settings → Policies)."
+      "info": "Optional. Default: Legal Notice, Terms of Sale, Privacy Policy — each one only if the Shopify policy or the page (legal-notice, terms-of-sale, privacy-policy) exists."
     },
     {
       "type": "checkbox",
       "id": "show_cookie_link",
-      "label": "Show \"Cookie preferences\" link",
+      "label": "Show \"Cookie Preferences\" link",
       "info": "Appears only when Shopify's cookie banner is active (Settings → Customer privacy).",
       "default": true
     },
@@ -348,15 +389,41 @@
       "content": "Style"
     },
     {
+      "type": "select",
+      "id": "style_home",
+      "label": "Homepage integration",
+      "options": [
+        { "value": "sheet", "label": "Rounded sheet on dark" },
+        { "value": "flat", "label": "Full width" }
+      ],
+      "default": "sheet"
+    },
+    {
+      "type": "select",
+      "id": "style_pages",
+      "label": "Other pages integration",
+      "options": [
+        { "value": "flat", "label": "Full width" },
+        { "value": "sheet", "label": "Rounded sheet on dark" }
+      ],
+      "default": "flat"
+    },
+    {
+      "type": "text",
+      "id": "sheet_templates",
+      "label": "Dark templates (rounded sheet)",
+      "info": "For future pages that end on a dark section. Template names separated by commas, e.g. page.about, product.dark"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Sheet color scheme",
+      "label": "Footer color scheme",
       "default": "scheme-1"
     },
     {
       "type": "color_scheme",
       "id": "surround_scheme",
-      "label": "Surrounding color scheme",
+      "label": "Dark surround (rounded sheet)",
       "default": "scheme-3"
     },
     {
@@ -367,7 +434,7 @@
       "step": 8,
       "unit": "px",
       "label": "Top padding",
-      "default": 64
+      "default": 56
     },
     {
       "type": "range",

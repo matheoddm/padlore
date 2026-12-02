@@ -536,14 +536,14 @@
       "shipping": "Shipping & Delivery",
       "returns": "Returns & Refunds",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
       "legal_notice": "Legal Notice",
-      "cookies": "Cookie preferences",
+      "cookies": "Cookie Preferences",
       "back_to_top": "Back to top",
       "social": "PADLORE on social media",
       "main_nav": "Information",
       "legal_nav": "Legal",
-      "settings": "Country and language"
+      "settings": "Country and language",
+      "terms_of_sale": "Terms of Sale"
     }
   }
 }
