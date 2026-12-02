@@ -64,10 +64,26 @@
               <span>{{ block.settings.question | escape }}</span>
               <span class="padlore-faq__icon" aria-hidden="true"></span>
             </summary>
-            <div class="padlore-faq__answer rte">{{ block.settings.answer }}</div>
+            <div class="padlore-faq__answer" data-faq-answer>
+              <div class="padlore-faq__answer-inner rte">{{ block.settings.answer }}</div>
+            </div>
           </details>
         {%- endif -%}
       {%- endfor -%}
+
+      {%- if section.settings.contact_link != blank and section.settings.contact_label != blank -%}
+        <p class="padlore-faq__contact">
+          {%- if section.settings.contact_intro != blank -%}
+            <span class="padlore-faq__contact-intro">{{ section.settings.contact_intro | escape }}</span>
+          {%- endif %}
+          <a href="{{ section.settings.contact_link }}" class="padlore-faq__contact-link">
+            {{- section.settings.contact_label | escape -}}
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </p>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -136,7 +152,29 @@
       "type": "checkbox",
       "id": "open_first",
       "label": "Open the first question",
-      "default": true
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Contact link (under the questions)"
+    },
+    {
+      "type": "text",
+      "id": "contact_intro",
+      "label": "Intro text",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Link label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Link",
+      "info": "Your Shopify contact page (Pages → Contact)."
     },
     {
       "type": "color_scheme",

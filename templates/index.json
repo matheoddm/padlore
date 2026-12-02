@@ -283,37 +283,56 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>Every PADLORE mat is printed to order. Please allow 2–5 business days for production. Once shipped, delivery usually takes:</p><ul><li>United Kingdom: 6–9 days</li><li>United States &amp; Canada: 10–15 days</li><li>Australia &amp; New Zealand: 7–12 days</li><li>European Union: 7–12 days</li></ul><p>Delivery times may vary during busy periods or customs checks.</p>"
+            "answer": "<p>Every PADLORE mat is printed to order. Please allow 2–5 business days for production. Once shipped, estimated delivery times are:</p><ul><li>United Kingdom: 6–9 days</li><li>United States &amp; Canada: 10–15 days</li><li>Australia &amp; New Zealand: 7–12 days</li><li>European Union: 7–12 days</li></ul><p>Delivery times may vary during busy periods or customs checks.</p>"
           }
         },
         "q_upload": {
           "type": "question",
           "settings": {
             "question": "Can I upload my own design?",
-            "answer": "<p>Yes. Upload a JPG or PNG, choose your size, and we print your image on your mat.</p>"
+            "answer": "<p>Absolutely! Upload your own photo, artwork or design, choose your preferred size and preview your personalized mat before placing your order. Your desk, your creativity, your story.</p>"
           }
         },
         "q_size": {
           "type": "question",
           "settings": {
             "question": "How do I choose the right size?",
-            "answer": "<p>Our <a href=\"/pages/size-guide\" title=\"Size Guide\">size guide</a> shows every size on a desk, to scale, so you can see exactly what fits your space.</p>"
+            "answer": "<p>We offer 30 sizes, ranging from 25 × 20 cm to 120 × 57 cm. Whether you need a compact mouse pad or a full-size desk mat, our <a href=\"/pages/size-guide\" title=\"Size Guide\">size guide</a> will help you find the perfect fit for your setup.</p>"
+          }
+        },
+        "q_use": {
+          "type": "question",
+          "settings": {
+            "question": "Are your desk mats suitable for gaming and everyday use?",
+            "answer": "<p>Yes! PADLORE mats are designed for gaming, working, studying and creating. They provide a comfortable surface for everyday use while bringing a personal touch to your workspace.</p>"
+          }
+        },
+        "q_clean": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean my desk mat?",
+            "answer": "<p>Our desk mats are water-resistant and machine washable. For everyday spills, simply wipe the surface with a soft cloth. For a deeper clean, you can machine wash your mat following the recommended care instructions.</p>"
           }
         }
       },
       "block_order": [
         "q_shipping",
         "q_upload",
-        "q_size"
+        "q_size",
+        "q_use",
+        "q_clean"
       ],
       "settings": {
         "heading": "Good to know.",
         "subheading": "Everything you need before choosing your mat.",
         "link_label": "View All FAQs",
-        "open_first": true,
+        "open_first": false,
         "color_scheme": "scheme-3",
         "padding_top": 104,
-        "padding_bottom": 104
+        "padding_bottom": 104,
+        "contact_intro": "Still have questions?",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact"
       }
     }
   },

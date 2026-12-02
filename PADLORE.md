@@ -155,7 +155,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 4 | « Featured designs. » (`padlore-products`, feuille posée) | blanc cassé | ✅ validé |
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
 | 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
-| 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ⏳ à valider |
+| 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ✅ validé (02/12/2026) |
 | — | Pied de page (Dawn, avec newsletter à retirer) | — | ❌ phase 5 |
 
 **Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
@@ -189,6 +189,12 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Shopify refuse les schémas avec `"default": ""` (fichier non synchronisé) :
   toujours vérifier le journal « padlore/main ⌄ » après un envoi.
 
+- FAQ : deux réponses à **vérifier avant le lancement** — « Can I upload my
+  own design? » promet un aperçu avant commande (le configurateur n'existe pas
+  encore) ; « How do I clean my desk mat? » affirme « water-resistant and
+  machine washable » (à confirmer par le fournisseur). Délais de livraison
+  également à reconfirmer.
+
 **À faire par le fondateur dans Shopify**
 - Créer les pages « Size Guide » (bouton de « Find your fit. » et ligne
   « 30 Sizes ») ; créer les 6 collections et relier les 4 cartes.
@@ -197,7 +203,7 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : valider la FAQ, puis pied de page (phase 5, logo blanc
+**Prochaine étape** : pied de page (phase 5, logo blanc
 prêt : `assets/padlore-logo-light.png`).
 
 ## Feuille de route
@@ -488,3 +494,9 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   10–15 j ; Amérique du Sud 10 j à 1 mois. Préparation annoncée : **2 à 5 jours
   ouvrés** (fabrication 2–3 j + passage de commande). Point ouvert : le
   fournisseur mentionne 3 pays exigeant un EPR coûteux (pays à identifier).
+- **FAQ finalisée (02/12/2026)** : 5 questions définitives fournies par le
+  fondateur, toutes fermées par défaut, ouverture/fermeture animée en hauteur
+  (Web Animations API, `assets/padlore-faq.js`), une seule ouverte à la fois,
+  icône + → − pilotée par la classe `is-open`. Lien « Still have questions?
+  Contact us → » sous les questions (page Contact Shopify, réglable). Textes en
+  réglages de section : compatibles Translate & Adapt.

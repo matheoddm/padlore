@@ -146,27 +146,36 @@
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.padlore-faq__item[open] .padlore-faq__icon {
+.padlore-faq__item.is-open .padlore-faq__icon,
+.padlore-faq__item[open]:not([data-faq-busy]) .padlore-faq__icon {
   background-color: var(--padlore-violet, #8b5cf6);
   border-color: var(--padlore-violet, #8b5cf6);
 }
 
-.padlore-faq__item[open] .padlore-faq__icon::before,
-.padlore-faq__item[open] .padlore-faq__icon::after {
+.padlore-faq__item.is-open .padlore-faq__icon::before,
+.padlore-faq__item.is-open .padlore-faq__icon::after,
+.padlore-faq__item[open]:not([data-faq-busy]) .padlore-faq__icon::before,
+.padlore-faq__item[open]:not([data-faq-busy]) .padlore-faq__icon::after {
   background-color: #ffffff;
 }
 
-.padlore-faq__item[open] .padlore-faq__icon::after {
+.padlore-faq__item.is-open .padlore-faq__icon::after,
+.padlore-faq__item[open]:not([data-faq-busy]) .padlore-faq__icon::after {
   transform: translate(-50%, -50%) rotate(0deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .padlore-faq__item:not([open]) .padlore-faq__question:hover .padlore-faq__icon {
+  .padlore-faq__item:not(.is-open) .padlore-faq__question:hover .padlore-faq__icon {
     border-color: rgba(var(--color-foreground), 0.6);
   }
 }
 
+/* Answer: the outer box is animated (height), the inner box holds the spacing. */
 .padlore-faq__answer {
+  overflow: hidden;
+}
+
+.padlore-faq__answer-inner {
   max-width: 60ch;
   padding: 0 0 2.6rem;
   font-size: 1.5rem;
@@ -174,43 +183,91 @@
   color: rgba(var(--color-foreground), 0.75);
 }
 
-.padlore-faq__answer > :first-child {
+@media screen and (min-width: 750px) {
+  .padlore-faq__answer-inner {
+    font-size: 1.6rem;
+  }
+}
+
+.padlore-faq__answer-inner > :first-child {
   margin-top: 0;
 }
 
-.padlore-faq__answer > :last-child {
+.padlore-faq__answer-inner > :last-child {
   margin-bottom: 0;
 }
 
-.padlore-faq__answer ul {
-  margin: 1rem 0;
+.padlore-faq__answer-inner ul {
+  margin: 1.2rem 0;
   padding-left: 2rem;
 }
 
-.padlore-faq__answer li + li {
+.padlore-faq__answer-inner li + li {
   margin-top: 0.4rem;
 }
 
-.padlore-faq__answer a {
+.padlore-faq__answer-inner li::marker {
+  color: var(--padlore-violet, #8b5cf6);
+}
+
+.padlore-faq__answer-inner a {
   color: rgb(var(--color-foreground));
   text-decoration-color: var(--padlore-violet, #8b5cf6);
   text-underline-offset: 0.3rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .padlore-faq__item[open] .padlore-faq__answer {
-    animation: padloreFaqIn 450ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-  }
+/* Contact link under the questions */
+.padlore-faq__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  margin: 3.2rem 0 0;
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.65);
 }
 
-@keyframes padloreFaqIn {
-  from {
-    opacity: 0;
-    transform: translateY(-0.6rem);
+.padlore-faq__contact-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.padlore-faq__contact-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 2.2rem;
+  bottom: -0.4rem;
+  height: 0.15rem;
+  background-color: var(--padlore-violet, #8b5cf6);
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 400ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.padlore-faq__contact-link svg {
+  color: var(--padlore-violet, #8b5cf6);
+  transition: transform 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.padlore-faq__contact-link:focus-visible {
+  outline: 0.2rem solid var(--padlore-violet, #8b5cf6);
+  outline-offset: 0.4rem;
+  border-radius: 0.4rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-faq__contact-link:hover::after {
+    transform: scaleX(1);
   }
-  to {
-    opacity: 1;
-    transform: none;
+
+  .padlore-faq__contact-link:hover svg {
+    transform: translateX(0.4rem);
   }
 }
 
@@ -218,7 +275,9 @@
   .padlore-faq__icon,
   .padlore-faq__icon::before,
   .padlore-faq__icon::after,
-  .padlore-faq__link svg {
+  .padlore-faq__link svg,
+  .padlore-faq__contact-link::after,
+  .padlore-faq__contact-link svg {
     transition: none;
   }
 }
