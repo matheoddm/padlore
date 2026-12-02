@@ -240,6 +240,10 @@ Juridique / administratif avant le lancement (détails : `LEGAL_PREPARATION.md` 
 - [ ] Fonction de rétractation en ligne (obligatoire depuis le 19/06/2026) :
       étape à construire avec Claude.
 - [ ] Pays EPR / éco-organisme (question au fournisseur).
+- [ ] Le jour de l'ouverture (mot de passe retiré) : test PageSpeed Insights
+      de l'accueil avec Claude.
+- [ ] Peut-être plus tard : changer la police (voir « Changer de police »
+      dans le journal du 02/12/2026).
 
 **Prochaine étape** : réseaux sociaux du footer (dès que le fondateur a les
 liens), puis finitions phase 5 (accessibilité, SEO, performance) ; plus tard :
@@ -581,3 +585,10 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   design Zen Japan du Size Guide allégé (205 → 135 Ko) + miniature dédiée
   (9 Ko). Côté Shopify (fait par le fondateur) : titre, méta-description,
   image de partage, texte alternatif du hero.
+- **Page d'accueil validée par le fondateur** (02/12/2026). Il pourrait
+  changer de police plus tard. **Changer de police** : remplacer les fichiers
+  woff2 + les noms dans `snippets/padlore-fonts.liquid` (tout le thème suit
+  via `--font-heading-family` / `--font-body-family`) ; puis revoir les
+  tailles des grands titres (réglées pour la Syne, très large), retirer
+  `font-variant-numeric: lining-nums` si la nouvelle police n'en a pas
+  besoin, et contrôler chaque section en simulation. Une seule étape.
