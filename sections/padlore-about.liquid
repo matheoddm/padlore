@@ -176,8 +176,14 @@
                 </svg>
               </a>
             {%- endif -%}
-            {%- if block.settings.button_2 != blank and block.settings.link_2 != blank -%}
-              <a href="{{ block.settings.link_2 }}" class="button button--secondary padlore-about__button padlore-about__button--ghost">
+            {%- liquid
+              assign link_2 = block.settings.link_2
+              if link_2 == blank
+                assign link_2 = pages['customize'].url
+              endif
+            -%}
+            {%- if block.settings.button_2 != blank and link_2 != blank -%}
+              <a href="{{ link_2 }}" class="button button--secondary padlore-about__button padlore-about__button--ghost">
                 {{- block.settings.button_2 | escape -}}
               </a>
             {%- endif -%}
@@ -282,7 +288,7 @@
         { "type": "text", "id": "button_1", "label": "Button 1", "default": "Explore the collections" },
         { "type": "url", "id": "link_1", "label": "Button 1 link", "info": "Default: all collections." },
         { "type": "text", "id": "button_2", "label": "Button 2", "default": "Create your own" },
-        { "type": "url", "id": "link_2", "label": "Button 2 link", "info": "Hidden until a link is chosen (e.g. the Customize page)." }
+        { "type": "url", "id": "link_2", "label": "Button 2 link", "info": "Default: the Customize page (if it exists)." }
       ]
     }
   ],
