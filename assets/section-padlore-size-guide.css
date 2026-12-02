@@ -440,7 +440,7 @@
 
 .padlore-sg__row {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  grid-template-columns: 12.8rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.2rem;
   min-height: 4.8rem;
@@ -456,8 +456,12 @@
 }
 
 .padlore-sg__row-dim {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
 .padlore-sg__row-fit {
@@ -473,7 +477,7 @@
   transition: opacity 250ms ease;
 }
 
-.padlore-sg__row[aria-pressed='true'] .padlore-sg__row-dim {
+.padlore-sg__row[aria-pressed='true'] .padlore-sg__rd:first-child {
   color: #7c3aed;
 }
 
@@ -494,7 +498,7 @@
 
 @media screen and (max-width: 749px) {
   .padlore-sg__row {
-    grid-template-columns: 9.6rem minmax(0, 1fr);
+    grid-template-columns: 11.2rem minmax(0, 1fr);
   }
 
   .padlore-sg__row-go {
@@ -511,4 +515,179 @@
   background-color: #12121a;
   border-color: #12121a;
   color: #ffffff;
+}
+
+/* ---------- Units: cm | in ---------- */
+
+/* Chips, desk widths and the desk caption show the chosen unit only. */
+.padlore-sg[data-sg-unit='cm'] .padlore-sg__u--in,
+.padlore-sg[data-sg-unit='in'] .padlore-sg__u--cm {
+  display: none;
+}
+
+/* Table: both units, the chosen one first and larger. */
+.padlore-sg[data-sg-unit='in'] .padlore-sg__rd--in {
+  order: -1;
+}
+
+.padlore-sg[data-sg-unit='cm'] .padlore-sg__rd--in,
+.padlore-sg[data-sg-unit='in'] .padlore-sg__rd--cm {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.padlore-sg[data-sg-unit='in'] .padlore-sg__row[aria-pressed='true'] .padlore-sg__rd--in,
+.padlore-sg[data-sg-unit='cm'] .padlore-sg__row[aria-pressed='true'] .padlore-sg__rd--cm {
+  color: #7c3aed;
+}
+
+.padlore-sg[data-sg-unit='in'] .padlore-sg__row[aria-pressed='true'] .padlore-sg__rd--cm,
+.padlore-sg[data-sg-unit='cm'] .padlore-sg__row[aria-pressed='true'] .padlore-sg__rd--in {
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.padlore-sg__size-head,
+.padlore-sg__table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.padlore-sg__size-head {
+  margin: 2.6rem 0 1rem;
+}
+
+.padlore-sg__size-head .padlore-sg__label-title,
+.padlore-sg__table-head .padlore-sg__table-heading {
+  margin: 0;
+}
+
+.padlore-sg__table-head {
+  margin-bottom: 0.8rem;
+}
+
+@media screen and (max-width: 989px) {
+  .padlore-sg__size-head {
+    margin: 0.4rem 0 -2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .padlore-sg--stacked .padlore-sg__size-head {
+    margin: 1.2rem 0 -1.2rem;
+  }
+}
+
+/* Segmented switch: quiet track, the chosen unit on a white pill. */
+.padlore-sg__units {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0.3rem;
+  border-radius: 10rem;
+  background-color: rgba(var(--color-foreground), 0.07);
+}
+
+.padlore-sg__unit {
+  min-width: 4.8rem;
+  min-height: 3.6rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 10rem;
+  background: none;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(var(--color-foreground), 0.62);
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease, box-shadow 250ms ease;
+}
+
+.padlore-sg__unit[aria-pressed='true'] {
+  background-color: #ffffff;
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 0.1rem 0.3rem rgba(18, 18, 26, 0.14), 0 0 0 0.05rem rgba(18, 18, 26, 0.06);
+}
+
+.padlore-sg__unit:focus-visible {
+  outline: 0.2rem solid var(--padlore-violet, #8b5cf6);
+  outline-offset: 0.2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-sg__unit:not([aria-pressed='true']):hover {
+    color: rgb(var(--color-foreground));
+  }
+}
+
+/* ---------- Desk stays in view (Size Guide page) ---------- */
+
+.padlore-sg--sticky .padlore-sg__rows {
+  grid-template-columns: 1fr;
+}
+
+.padlore-sg--sticky .padlore-sg__row-group:first-child {
+  margin-top: 0.4rem;
+}
+
+/* Computer: desk on the left, held in view; choices and sizes scroll on the right. */
+@media screen and (min-width: 990px) {
+  .padlore-sg--sticky .padlore-sg__inner {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .padlore-sg--sticky .padlore-sg__stage {
+    position: sticky;
+    top: 2.4rem;
+    transition: top 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-sg--sticky .padlore-sg__heading {
+    font-size: clamp(3rem, 3.4vw, 4.8rem);
+  }
+
+  .padlore-sg--sticky .padlore-sg__button {
+    margin-top: 3.2rem;
+  }
+}
+
+/* Phone and tablet: a compact desk stuck to the top, the list scrolls under it. */
+@media screen and (max-width: 989px) {
+  .padlore-sg--sticky .padlore-sg__stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: -1.2rem -1.2rem -2rem;
+    padding: 1.2rem 1.2rem 2rem;
+    background: linear-gradient(
+      rgb(var(--color-background)) calc(100% - 2rem),
+      rgba(var(--color-background), 0)
+    );
+    transition: top 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-sg--sticky .padlore-sg__rows {
+    margin-top: 0.4rem;
+  }
+}
+
+/* When Dawn's header slides back in (scrolling up), the desk moves below it. */
+body:has(.shopify-section-header-sticky:not(.shopify-section-header-hidden)) .padlore-sg--sticky .padlore-sg__stage {
+  top: calc(var(--header-height, 0px) + 1.2rem);
+}
+
+@media screen and (max-width: 989px) {
+  body:has(.shopify-section-header-sticky:not(.shopify-section-header-hidden)) .padlore-sg--sticky .padlore-sg__stage {
+    top: var(--header-height, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .padlore-sg__unit,
+  .padlore-sg--sticky .padlore-sg__stage {
+    transition: none;
+  }
 }

@@ -39,7 +39,90 @@
       assign default_found = true
     endif
   endfor
+
+  # Unit shown first: inches in the US (and Liberia, Myanmar), cm elsewhere.
+  # The visitor's own choice (cm | in switch) is remembered by the script.
+  assign unit = section.settings.unit_default | default: 'auto'
+  assign unit_auto = false
+  if unit == 'auto'
+    assign unit_auto = true
+    assign unit = 'cm'
+    assign country = localization.country.iso_code
+    if country == 'US' or country == 'LR' or country == 'MM'
+      assign unit = 'in'
+    endif
+  endif
+
+  # Size Guide page: the desk stays in view, the table is the size picker.
+  assign is_sticky = false
+  if section.settings.arrangement == 'sticky'
+    assign is_sticky = true
+  endif
+  assign desk_depth = section.settings.desk_width | divided_by: 2
 -%}
+
+{%- capture units_switch -%}
+  {%- if section.settings.show_units -%}
+    <div class="padlore-sg__units" role="group" aria-label="{{ section.settings.units_label | escape }}">
+      <button type="button" class="padlore-sg__unit" data-sg-unit-btn="cm" aria-pressed="{% if unit == 'cm' %}true{% else %}false{% endif %}">cm</button>
+      <button type="button" class="padlore-sg__unit" data-sg-unit-btn="in" aria-pressed="{% if unit == 'in' %}true{% else %}false{% endif %}">in</button>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture size_rows -%}
+  <div class="padlore-sg__rows" role="group" aria-label="{{ section.settings.size_label | escape }}">
+    {%- assign first_size = true -%}
+    {%- for line in size_lines -%}
+      {%- assign first_char = line | strip | slice: 0 -%}
+      {%- if first_char == '#' -%}
+        <p class="padlore-sg__row-group">{{ line | strip | remove_first: '#' | strip | escape }}</p>
+        {%- continue -%}
+      {%- endif -%}
+      {%- liquid
+        assign parts = line | strip | split: '|'
+        assign dims = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | split: 'x'
+        assign w = dims[0] | strip | plus: 0
+        assign h = dims[1] | strip | plus: 0
+        assign key = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' '
+        assign is_default = false
+        if default_found and key == default_size
+          assign is_default = true
+        elsif default_found == false and first_size
+          assign is_default = true
+        endif
+        if w < 50
+          assign fits = section.settings.fit_small
+        elsif w < 80
+          assign fits = section.settings.fit_compact
+        elsif w < 100
+          assign fits = section.settings.fit_medium
+        else
+          assign fits = section.settings.fit_large
+        endif
+      -%}
+      {%- if w > 0 and h > 0 -%}
+        <button
+          type="button"
+          class="padlore-sg__row"
+          data-sg-size
+          data-w="{{ w }}"
+          data-h="{{ h }}"
+          aria-pressed="{% if is_sticky and is_default %}true{% else %}false{% endif %}"
+        >
+          <span class="padlore-sg__row-dim">
+            <span class="padlore-sg__rd padlore-sg__rd--cm">{{ w }} × {{ h }} cm</span>
+            <span class="padlore-sg__rd padlore-sg__rd--in">
+              {%- render 'padlore-sg-in', cm: w %} × {% render 'padlore-sg-in', cm: h %} in</span>
+          </span>
+          <span class="padlore-sg__row-fit">{{ fits | escape }}</span>
+          <span class="padlore-sg__row-go" aria-hidden="true">{{ section.settings.table_action | escape }}</span>
+        </button>
+        {%- assign first_size = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endcapture -%}
 
 <div class="padlore-sg-frame padlore-sg-frame--{{ section.settings.layout }} color-{{ section.settings.surround_scheme }} gradient">
   <div
@@ -47,7 +130,9 @@
     class="padlore-sg padlore-sg--{{ section.settings.arrangement }} color-{{ section.settings.color_scheme }} gradient"
     data-padlore-sg
     data-desk-width="{{ section.settings.desk_width }}"
-    data-desk-depth="{{ section.settings.desk_width | divided_by: 2 }}"
+    data-desk-depth="{{ desk_depth }}"
+    data-sg-unit="{{ unit }}"
+    {% if unit_auto %}data-sg-unit-auto{% endif %}
     data-padlore-reveal
   >
     <div class="padlore-sg__inner page-width">
@@ -64,7 +149,11 @@
           </div>
           <span class="padlore-sg__label" data-sg-label aria-live="polite"></span>
           <span class="padlore-sg__ref" data-sg-ref data-sg-ref-label="{{ section.settings.desk_label | escape }}">
-            {{- section.settings.desk_label | escape }} {{ section.settings.desk_width }} × {{ section.settings.desk_width | divided_by: 2 }} cm · to scale
+            {{- section.settings.desk_label | escape }}
+            <span class="padlore-sg__u padlore-sg__u--cm">{{ section.settings.desk_width }} × {{ desk_depth }} cm</span>
+            <span class="padlore-sg__u padlore-sg__u--in">
+              {%- render 'padlore-sg-in', cm: section.settings.desk_width %} × {% render 'padlore-sg-in', cm: desk_depth %} in</span>
+            · to scale
           </span>
         </div>
       </div>
@@ -102,14 +191,21 @@
               {%- assign dw = d | times: 10 -%}
               {%- if dw == 120 or dw == 140 or dw == 160 or dw == 180 -%}
                 <button type="button" class="padlore-sg__size padlore-sg__desk" data-sg-desk="{{ dw }}" aria-pressed="{% if dw == section.settings.desk_width %}true{% else %}false{% endif %}">
-                  {{- dw }} cm
+                  <span class="padlore-sg__u padlore-sg__u--cm">{{ dw }} cm</span>
+                  <span class="padlore-sg__u padlore-sg__u--in">{% render 'padlore-sg-in', cm: dw %} in</span>
                 </button>
               {%- endif -%}
             {%- endfor -%}
           </div>
         {%- endif -%}
 
-        <p class="padlore-sg__label-title" id="PadloreSgSizes-{{ section.id }}">{{ section.settings.size_label | escape }}</p>
+        <div class="padlore-sg__size-head">
+          <p class="padlore-sg__label-title" id="PadloreSgSizes-{{ section.id }}">{{ section.settings.size_label | escape }}</p>
+          {{- units_switch -}}
+        </div>
+        {%- if is_sticky -%}
+          {{- size_rows -}}
+        {%- else -%}
         <div class="padlore-sg__sizes" role="group" aria-labelledby="PadloreSgSizes-{{ section.id }}">
           {%- assign first_size = true -%}
           {%- for line in size_lines -%}
@@ -141,13 +237,19 @@
                 data-h="{{ h }}"
                 aria-pressed="{% if is_default %}true{% else %}false{% endif %}"
               >
-                <span class="padlore-sg__size-dim">{{ w }} × {{ h }}</span>
+                <span class="padlore-sg__size-dim">
+                  <span class="padlore-sg__u padlore-sg__u--cm">{{ w }} × {{ h }}</span>
+                  <span class="padlore-sg__u padlore-sg__u--in">
+                    {%- render 'padlore-sg-in', cm: w %} × {% render 'padlore-sg-in', cm: h -%}
+                  </span>
+                </span>
                 {%- if tag != blank -%}<span class="padlore-sg__size-tag">{{ tag | escape }}</span>{%- endif -%}
               </button>
               {%- assign first_size = false -%}
             {%- endif -%}
           {%- endfor -%}
         </div>
+        {%- endif -%}
 
         {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
           <a href="{{ section.settings.button_link }}" class="button button--primary padlore-sg__button">
@@ -160,42 +262,15 @@
       </div>
     </div>
 
-    {%- if section.settings.show_table -%}
+    {%- if section.settings.show_table and is_sticky == false -%}
       <div class="padlore-sg__table page-width">
-        {%- if section.settings.table_heading != blank -%}
-          <h3 class="padlore-sg__table-heading">{{ section.settings.table_heading | escape }}</h3>
-        {%- endif -%}
-        <div class="padlore-sg__rows" role="group" aria-label="{{ section.settings.table_heading | escape }}">
-          {%- for line in size_lines -%}
-            {%- assign first_char = line | strip | slice: 0 -%}
-            {%- if first_char == '#' -%}
-              <p class="padlore-sg__row-group">{{ line | strip | remove_first: '#' | strip | escape }}</p>
-              {%- continue -%}
-            {%- endif -%}
-            {%- liquid
-              assign parts = line | strip | split: '|'
-              assign dims = parts[0] | strip | replace: '×', 'x' | replace: 'X', 'x' | split: 'x'
-              assign w = dims[0] | strip | plus: 0
-              assign h = dims[1] | strip | plus: 0
-              if w < 50
-                assign fits = section.settings.fit_small
-              elsif w < 80
-                assign fits = section.settings.fit_compact
-              elsif w < 100
-                assign fits = section.settings.fit_medium
-              else
-                assign fits = section.settings.fit_large
-              endif
-            -%}
-            {%- if w > 0 and h > 0 -%}
-              <button type="button" class="padlore-sg__row" data-sg-size data-w="{{ w }}" data-h="{{ h }}" aria-pressed="false">
-                <span class="padlore-sg__row-dim">{{ w }} × {{ h }} cm</span>
-                <span class="padlore-sg__row-fit">{{ fits | escape }}</span>
-                <span class="padlore-sg__row-go" aria-hidden="true">{{ section.settings.table_action | escape }}</span>
-              </button>
-            {%- endif -%}
-          {%- endfor -%}
+        <div class="padlore-sg__table-head">
+          {%- if section.settings.table_heading != blank -%}
+            <h3 class="padlore-sg__table-heading">{{ section.settings.table_heading | escape }}</h3>
+          {%- endif -%}
+          {{- units_switch -}}
         </div>
+        {{- size_rows -}}
       </div>
     {%- endif -%}
   </div>
@@ -272,6 +347,34 @@
       "label": "Size shown first",
       "info": "Must be one of the sizes above, e.g. 80x30.",
       "default": "80x30"
+    },
+    {
+      "type": "header",
+      "content": "Units"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_units",
+      "label": "Show the cm / in switch",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "unit_default",
+      "label": "Unit shown first",
+      "info": "Automatic: inches for visitors in the United States, centimeters elsewhere. The visitor's own choice is remembered.",
+      "options": [
+        { "value": "auto", "label": "Automatic" },
+        { "value": "cm", "label": "Centimeters" },
+        { "value": "in", "label": "Inches" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "units_label",
+      "label": "Switch name (screen readers)",
+      "default": "Units"
     },
     {
       "type": "text",
@@ -373,8 +476,10 @@
       "label": "Arrangement",
       "options": [
         { "value": "side", "label": "Desk left, choices right" },
-        { "value": "stacked", "label": "Large desk on top, choices below" }
+        { "value": "stacked", "label": "Large desk on top, choices below" },
+        { "value": "sticky", "label": "Desk stays in view (Size Guide page)" }
       ],
+      "info": "\"Desk stays in view\": the desk stays visible while visitors scroll through the size table.",
       "default": "side"
     },
     {

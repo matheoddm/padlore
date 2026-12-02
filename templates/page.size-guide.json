@@ -54,7 +54,7 @@
         "desk_picker_label": "My desk",
         "desk_width": 160,
         "desk_label": "Desk",
-        "arrangement": "stacked",
+        "arrangement": "sticky",
         "layout": "sheet",
         "color_scheme": "scheme-1",
         "surround_scheme": "scheme-3",

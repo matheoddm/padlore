@@ -1,0 +1,14 @@
+{%- comment -%}
+  PADLORE — a length in cm, written in inches (1 decimal, no trailing .0).
+  Usage: {% render 'padlore-sg-in', cm: 80 %} → 31.5
+{%- endcomment -%}
+{%- liquid
+  assign tenths = cm | times: 10 | divided_by: 2.54 | round
+  assign whole = tenths | divided_by: 10
+  assign rest = tenths | modulo: 10
+  if rest == 0
+    echo whole
+  else
+    echo whole | append: '.' | append: rest
+  endif
+-%}
