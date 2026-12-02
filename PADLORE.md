@@ -172,6 +172,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
    paiements réels seulement, retrait newsletter, accessibilité, SEO, perf).
 3. ~~Page complète « Size Guide »~~ : ✅ validée le 30/11/2026
    (`templates/page.size-guide.json`, lien « Size Guide » ajouté au menu).
+   Mise à jour validée le 02/12/2026 : sélecteur cm | in (accueil + page) et
+   bureau qui reste visible pendant qu'on parcourt les tailles (page).
 4. Section « Pourquoi PADLORE » (reportée : attend la confirmation fournisseur
    sur bords cousus et base caoutchouc 2 mm ; idée : raconter l'origine du nom).
 5. ~~Logo et favicon~~ (fait le 30/11/2026) ; pages produit et collection ; produit modèle 30 tailles
@@ -618,3 +620,15 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   → après correction, renvoyer aussi le modèle (le modifier légèrement).
   Prochaine étape : produits test par le fondateur, puis page Collection,
   fiche produit, Customize.
+- **Size Guide : pouces + aperçu fixe** (02/12/2026, maquette vidéo validée) :
+  sélecteur « cm | in » (réglages « Units » de la section) ; automatique :
+  pouces pour les États-Unis (`localization.country`, effectif avec Markets)
+  ou navigateur en-US sur un fuseau horaire américain, cm ailleurs ; choix du
+  visiteur mémorisé (localStorage `padlore-unit`) et partagé entre accueil et
+  page. Pastilles, largeurs de bureau, étiquette et légende suivent l'unité ;
+  le tableau affiche les deux (unité choisie en grand). Nouvelle disposition
+  « Desk stays in view (Size Guide page) » (`arrangement: sticky`) : bureau
+  fixe à gauche sur ordinateur, collé en haut sur téléphone (sous le header
+  Dawn quand il réapparaît) ; le tableau remplace les 30 pastilles sur cette
+  page. Nouveau snippet `padlore-sg-in.liquid` (cm → pouces, 1 décimale).
+  Accueil : seulement le sélecteur ajouté.
