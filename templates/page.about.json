@@ -5,7 +5,9 @@
       "blocks": {
         "intro": {
           "type": "intro",
-          "settings": {}
+          "settings": {
+            "label": "About PADLORE"
+          }
         },
         "manifesto": {
           "type": "manifesto",
