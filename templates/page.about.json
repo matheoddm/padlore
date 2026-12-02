@@ -30,7 +30,8 @@
         "cta": {
           "type": "cta",
           "settings": {
-            "link_1": "/collections"
+            "link_1": "/collections",
+            "link_2": "shopify://pages/customize"
           }
         }
       },
