@@ -274,7 +274,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -527,6 +526,24 @@
       "max_characters": "{{ max_chars }} characters max",
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
+    }
+  },
+  "padlore": {
+    "footer": {
+      "about": "About Us",
+      "contact": "Contact Us",
+      "size_guide": "Size Guide",
+      "shipping": "Shipping & Delivery",
+      "returns": "Returns & Refunds",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "legal_notice": "Legal Notice",
+      "cookies": "Cookie preferences",
+      "back_to_top": "Back to top",
+      "social": "PADLORE on social media",
+      "main_nav": "Information",
+      "legal_nav": "Legal",
+      "settings": "Country and language"
     }
   }
 }

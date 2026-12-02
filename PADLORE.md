@@ -142,7 +142,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
   européennes ajoutées plus tard avec l'application gratuite
   Translate & Adapt (Shopify).
 
-## 📍 Point de reprise (mis à jour le 30/11/2026)
+## 📍 Point de reprise (mis à jour le 02/12/2026)
 
 **Page d'accueil actuelle** (`templates/index.json`), de haut en bas :
 
@@ -156,7 +156,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
 | 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
 | 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ✅ validé (02/12/2026) |
-| — | Pied de page « Editorial signature » (`padlore-footer`, groupe footer) | noir | ⏳ à valider |
+| — | Pied de page « Premium Minimalist » (`padlore-footer`, feuille posée, groupe footer) | blanc cassé sur noir | ⏳ intégré, à valider sur la boutique |
 
 **Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
 couleurs, boutons) ; header avec trait violet et logo texte ; hero avec images
@@ -203,7 +203,15 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : valider le pied de page ; pages légales (Paramètres →
+**Pour le pied de page** : renseigner Instagram/Facebook/TikTok/Pinterest
+(Paramètres du thème → Réseaux sociaux) ; créer les pages About / Contact et
+les politiques (Paramètres → Politiques : expédition, remboursement,
+confidentialité, conditions, mentions légales) — chaque lien n'apparaît que
+si la page existe ; optionnel : menus « Footer » et « Footer legal »
+(Navigation) pour choisir/traduire les liens ; bannière cookies Shopify
+(Paramètres → Confidentialité client) pour le lien « Cookie preferences ».
+
+**Prochaine étape** : valider le pied de page sur la boutique ; pages légales (Paramètres →
 Politiques) ; puis finitions phase 5 (accessibilité, SEO, perf). Ancienne note :
 prêt : `assets/padlore-logo-light.png`).
 
@@ -509,3 +517,18 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   uniquement les politiques créées), © année + moyens de paiement réellement
   activés. Newsletter de Dawn retirée (le fichier `sections/footer.liquid` de
   Dawn reste disponible mais n'est plus utilisé).
+- **Pied de page refait** (02/12/2026, direction A « Premium Minimalist »
+  validée par le fondateur et ChatGPT) : feuille blanc cassé arrondie posée sur
+  le noir (comme l'index), tout centré : logo foncé + slogan, icônes officielles
+  Instagram/Facebook/TikTok/Pinterest (masquées sans lien ; survol violet +
+  léger soulèvement), ligne About Us / Contact Us / Size Guide / Shipping &
+  Delivery / Returns & Refunds entre deux filets, ligne légale discrète
+  (Privacy / Terms / Legal Notice + « Cookie preferences » seulement si la
+  bannière cookies Shopify est active), logos de paiement Shopify réels, ©
+  année + nom, sélecteurs Shopify Markets pays/devise et langue (seulement si
+  plusieurs), bouton « retour en haut » (défilement doux). Liens : menus
+  Shopify au choix, sinon liens par défaut qui n'apparaissent que si la page ou
+  la politique existe. Libellés par défaut dans `locales/en.default.json`
+  (`padlore.footer.*`, traduisibles). Apparition douce au scroll. Fichiers :
+  `sections/padlore-footer.liquid`, `assets/section-padlore-footer.css`,
+  `assets/padlore-footer.js`, `sections/footer-group.json`, locales.

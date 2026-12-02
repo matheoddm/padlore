@@ -6,12 +6,14 @@
       "type": "padlore-footer",
       "settings": {
         "tagline": "Your Pad. Your Story.",
-        "heading_1": "Shop",
-        "heading_2": "PADLORE",
-        "heading_3": "Legal",
+        "show_cookie_link": true,
         "show_payment": true,
-        "color_scheme": "scheme-3",
-        "padding_top": 72,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "show_back_to_top": true,
+        "color_scheme": "scheme-1",
+        "surround_scheme": "scheme-3",
+        "padding_top": 64,
         "padding_bottom": 28
       }
     }
