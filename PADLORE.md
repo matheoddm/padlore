@@ -592,3 +592,13 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   tailles des grands titres (réglées pour la Syne, très large), retirer
   `font-variant-numeric: lining-nums` si la nouvelle police n'en a pas
   besoin, et contrôler chaque section en simulation. Une seule étape.
+- **Page Contact** (02/12/2026, direction A « Éditorial en deux colonnes »
+  validée) : `sections/padlore-contact.liquid` + `assets/section-padlore-contact.css`,
+  modèle `templates/page.contact.json` (remplace main-page + contact-form de
+  Dawn). H1 « Get in touch. » (accent violet), intro, promesse « We reply
+  within 24 hours. » (confirmée par le fondateur), 3 raccourcis (blocs :
+  Shipping, Size Guide, Returns), formulaire Shopify natif dans une carte
+  blanche (Name, Email*, Topic, Order number, Message*), message de succès et
+  d'erreur, note RGPD + lien Privacy Policy. Champs en 16 px (pas de zoom sur
+  téléphone). Footer : teinte des pages claires corrigée (background-attachment
+  fixe de Dawn) + padlore-reveal.js chargé par le footer et le contact.

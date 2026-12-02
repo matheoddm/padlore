@@ -1,0 +1,367 @@
+/* PADLORE — Contact page ("Get in touch.") */
+
+.padlore-contact__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.6rem;
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-contact__inner.page-width {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .padlore-contact__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(4rem, 6vw, 9.6rem);
+    align-items: start;
+    max-width: 124rem;
+  }
+}
+
+/* ---------- Intro ---------- */
+
+.padlore-contact__heading {
+  margin: 0;
+  font-size: clamp(4rem, 5vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-contact__accent {
+  color: var(--padlore-violet, #8b5cf6);
+}
+
+.padlore-contact__text {
+  max-width: 42ch;
+  margin: 1.8rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-contact__text {
+    font-size: 1.7rem;
+  }
+}
+
+.padlore-contact__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0.8rem 1.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  border-radius: 99rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.padlore-contact__dot {
+  display: block;
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: var(--padlore-violet, #8b5cf6);
+}
+
+/* Shortcuts: editorial list */
+.padlore-contact__help {
+  margin: 3.2rem 0 0;
+  padding: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.12);
+}
+
+.padlore-contact__help li {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.12);
+}
+
+.padlore-contact__help-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  min-height: 4.4rem;
+  padding: 1.6rem 0;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.padlore-contact__help-title {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.padlore-contact__help-text {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.35rem;
+  color: rgba(var(--color-foreground), 0.68);
+}
+
+.padlore-contact__help-link svg {
+  flex-shrink: 0;
+  color: var(--padlore-violet, #8b5cf6);
+  transition: transform 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.padlore-contact__help-link:focus-visible {
+  outline: 0.2rem solid var(--padlore-violet, #8b5cf6);
+  outline-offset: 0.3rem;
+  border-radius: 0.4rem;
+}
+
+/* ---------- Form card ---------- */
+
+.padlore-contact__card {
+  padding: 2.2rem;
+  border-radius: 1.8rem;
+  background-color: #ffffff;
+  box-shadow: 0 0.1rem 0 rgba(18, 18, 26, 0.04), 0 2.4rem 6rem -3rem rgba(18, 18, 26, 0.25);
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-contact__card {
+    padding: 3.6rem;
+    border-radius: 2.4rem;
+  }
+}
+
+.padlore-contact__form {
+  margin: 0;
+}
+
+.padlore-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem 1.4rem;
+  }
+
+  .padlore-contact__field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.padlore-contact__field label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.padlore-contact__field input,
+.padlore-contact__field select,
+.padlore-contact__field textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.2rem;
+  margin: 0;
+  padding: 1.4rem 1.6rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  border-radius: 1.2rem;
+  background-color: rgb(var(--color-background));
+  font-family: var(--font-body-family);
+  /* 16px minimum: phones don't zoom into the field */
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  box-shadow: none;
+  appearance: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.padlore-contact__field textarea {
+  min-height: 14rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.padlore-contact__field ::placeholder {
+  color: rgba(var(--color-foreground), 0.45);
+  opacity: 1;
+}
+
+.padlore-contact__field input:focus,
+.padlore-contact__field select:focus,
+.padlore-contact__field textarea:focus {
+  outline: none;
+  border-color: var(--padlore-violet, #8b5cf6);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 0.3rem rgba(139, 92, 246, 0.18);
+}
+
+.padlore-contact__field [aria-invalid='true'] {
+  border-color: #c42b2b;
+}
+
+.padlore-contact__select {
+  position: relative;
+}
+
+.padlore-contact__select select {
+  padding-right: 4rem;
+  cursor: pointer;
+}
+
+.padlore-contact__select svg {
+  position: absolute;
+  top: 50%;
+  right: 1.6rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.padlore-contact__field-error {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1.3rem;
+  color: #c42b2b;
+}
+
+.padlore-contact__submit {
+  gap: 1rem;
+  margin-top: 2.4rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-contact__submit {
+    width: auto;
+  }
+}
+
+.padlore-contact .padlore-contact__submit {
+  --color-button: 124, 58, 237;
+  --color-button-text: 255, 255, 255;
+}
+
+.padlore-contact__submit svg {
+  transition: transform 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.padlore-contact__privacy {
+  margin: 1.6rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.68);
+}
+
+.padlore-contact__privacy a {
+  color: rgb(var(--color-foreground));
+  text-underline-offset: 0.3rem;
+  text-decoration-color: var(--padlore-violet, #8b5cf6);
+}
+
+/* Messages */
+.padlore-contact__error {
+  margin-bottom: 2rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 1.2rem;
+  background-color: rgba(196, 43, 43, 0.08);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #a12222;
+}
+
+.padlore-contact__success {
+  padding: 2.4rem 0;
+  text-align: center;
+}
+
+.padlore-contact__success:focus {
+  outline: none;
+}
+
+.padlore-contact__success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background-color: rgba(139, 92, 246, 0.12);
+  color: #7c3aed;
+}
+
+.padlore-contact__success-title {
+  margin: 1.6rem 0 0;
+  font-size: 2.8rem;
+  text-transform: uppercase;
+}
+
+.padlore-contact__success-text {
+  margin: 0.8rem 0 0;
+  font-size: 1.6rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* ---------- Hover (mouse only) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-contact__help-link:hover svg {
+    transform: translateX(0.4rem);
+  }
+
+  .padlore-contact .padlore-contact__submit:hover {
+    --color-button: 109, 40, 217;
+  }
+
+  .padlore-contact__submit:hover svg {
+    transform: translateX(0.4rem);
+  }
+
+  .padlore-contact__field input:hover:not(:focus),
+  .padlore-contact__field select:hover:not(:focus),
+  .padlore-contact__field textarea:hover:not(:focus) {
+    border-color: rgba(var(--color-foreground), 0.3);
+  }
+}
+
+/* ---------- Soft entrance, once ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='on'].padlore-contact__intro,
+  [data-motion='on'].padlore-contact__card {
+    opacity: 0;
+    transform: translateY(1.6rem);
+    transition: opacity 700ms ease, transform 800ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  [data-motion='on'].padlore-contact__card {
+    transition-delay: 120ms;
+  }
+
+  [data-motion='on'].is-revealed.padlore-contact__intro,
+  [data-motion='on'].is-revealed.padlore-contact__card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .padlore-contact__help-link svg,
+  .padlore-contact__submit svg,
+  .padlore-contact__field input,
+  .padlore-contact__field select,
+  .padlore-contact__field textarea {
+    transition: none;
+  }
+}

@@ -33,6 +33,8 @@
 .padlore-footer-frame--flat .padlore-footer {
   border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
   background-image: linear-gradient(rgba(var(--color-foreground), 0.025), rgba(var(--color-foreground), 0.025));
+  /* Dawn's .gradient uses a fixed attachment: keep the tint on the whole footer */
+  background-attachment: scroll;
 }
 
 .padlore-footer-frame--flat .padlore-footer__inner {

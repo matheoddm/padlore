@@ -1,0 +1,382 @@
+{% comment %}
+  PADLORE — Contact page ("Get in touch.", direction A)
+  - Left: H1 with violet accent, intro, response time, helpful shortcuts
+    (blocks: title + small text + link) as an editorial list.
+  - Right: Shopify's native contact form in a white rounded card. Messages
+    are emailed to the store's sender email. No app, no paid service.
+  - Fields: name, email (required), topic, order number (optional),
+    message (required). Every text is editable (Translate & Adapt ready).
+{% endcomment %}
+
+{{ 'section-padlore-contact.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'padlore-reveal.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #PadloreContact-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #PadloreContact-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign heading = section.settings.heading | escape
+  assign accent = section.settings.heading_accent | strip | escape
+  if accent != blank and heading contains accent
+    assign accent_html = '<span class="padlore-contact__accent">' | append: accent | append: '</span>'
+    assign heading = heading | replace_first: accent, accent_html
+  endif
+  assign topics = section.settings.topics | split: ','
+-%}
+
+<div id="PadloreContact-{{ section.id }}" class="padlore-contact color-{{ section.settings.color_scheme }} gradient">
+  <div class="padlore-contact__inner page-width">
+    <div class="padlore-contact__intro" data-padlore-reveal>
+      <h1 class="padlore-contact__heading">{{ heading | default: page.title }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <p class="padlore-contact__text">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.response_time != blank -%}
+        <p class="padlore-contact__promise">
+          <span class="padlore-contact__dot" aria-hidden="true"></span>
+          {{- section.settings.response_time | escape -}}
+        </p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="padlore-contact__help list-unstyled" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.title != blank and block.settings.link != blank -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}" class="padlore-contact__help-link">
+                  <span>
+                    <span class="padlore-contact__help-title">{{ block.settings.title | escape }}</span>
+                    {%- if block.settings.text != blank -%}
+                      <span class="padlore-contact__help-text">{{ block.settings.text | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="padlore-contact__card" data-padlore-reveal>
+      {%- form 'contact', id: 'PadloreContactForm', class: 'padlore-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="padlore-contact__success" tabindex="-1" autofocus role="status">
+            <span class="padlore-contact__success-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2 class="padlore-contact__success-title">{{ section.settings.success_title | escape }}</h2>
+            <p class="padlore-contact__success-text">{{ section.settings.success_text | escape }}</p>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="padlore-contact__error" tabindex="-1" autofocus role="alert">
+              {{ section.settings.error_text | escape }}
+            </div>
+          {%- endif -%}
+
+          <div class="padlore-contact__grid">
+            <div class="padlore-contact__field">
+              <label for="PadloreContact-name">{{ section.settings.label_name | escape }}</label>
+              <input
+                type="text"
+                id="PadloreContact-name"
+                name="contact[{{ section.settings.label_name | escape }}]"
+                autocomplete="name"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                placeholder="{{ section.settings.placeholder_name | escape }}"
+              >
+            </div>
+
+            <div class="padlore-contact__field">
+              <label for="PadloreContact-email">
+                {{- section.settings.label_email | escape }} <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="PadloreContact-email"
+                name="contact[email]"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                placeholder="you@email.com"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true" aria-describedby="PadloreContact-email-error"
+                {% endif %}
+              >
+              {%- if form.errors contains 'email' -%}
+                <small class="padlore-contact__field-error" id="PadloreContact-email-error">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </small>
+              {%- endif -%}
+            </div>
+
+            {%- if topics.size > 0 -%}
+              <div class="padlore-contact__field">
+                <label for="PadloreContact-topic">{{ section.settings.label_topic | escape }}</label>
+                <div class="padlore-contact__select">
+                  <select id="PadloreContact-topic" name="contact[{{ section.settings.label_topic | escape }}]">
+                    {%- for topic in topics -%}
+                      {%- assign topic_clean = topic | strip -%}
+                      {%- if topic_clean != blank -%}
+                        <option value="{{ topic_clean | escape }}">{{ topic_clean | escape }}</option>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                  <svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            {%- endif -%}
+
+            <div class="padlore-contact__field">
+              <label for="PadloreContact-order">{{ section.settings.label_order | escape }}</label>
+              <input
+                type="text"
+                id="PadloreContact-order"
+                name="contact[{{ section.settings.label_order | escape }}]"
+                placeholder="#1001"
+              >
+            </div>
+
+            <div class="padlore-contact__field padlore-contact__field--full">
+              <label for="PadloreContact-message">
+                {{- section.settings.label_message | escape }} <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="PadloreContact-message"
+                name="contact[body]"
+                rows="6"
+                required
+                placeholder="{{ section.settings.placeholder_message | escape }}"
+              >
+                {{- form.body -}}
+              </textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="button button--primary padlore-contact__submit">
+            {{- section.settings.button_label | escape }}
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          {%- if section.settings.privacy_text != blank -%}
+            <p class="padlore-contact__privacy">
+              {{ section.settings.privacy_text | escape }}
+              {%- if shop.privacy_policy != blank %}
+                <a href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_link_label | escape }}</a>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PADLORE Contact",
+  "class": "section-padlore-contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in touch."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Words in violet",
+      "info": "Must appear exactly in the heading.",
+      "default": "touch."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "A question about an order, a size or your own design? Send us a message and we'll get back to you."
+    },
+    {
+      "type": "text",
+      "id": "response_time",
+      "label": "Response time",
+      "info": "Only a promise you can keep. Leave empty to hide.",
+      "default": "We reply within 24 hours."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "label_name",
+      "label": "Name label",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_name",
+      "label": "Name placeholder",
+      "default": "Your name"
+    },
+    {
+      "type": "text",
+      "id": "label_email",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "label_topic",
+      "label": "Topic label",
+      "default": "Topic"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "Topics",
+      "info": "Separated by commas. Leave empty to hide the field.",
+      "default": "My order, Custom design, Sizes, Other"
+    },
+    {
+      "type": "text",
+      "id": "label_order",
+      "label": "Order number label",
+      "default": "Order number (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_message",
+      "label": "Message label",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_message",
+      "label": "Message placeholder",
+      "default": "How can we help?"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy note",
+      "default": "We only use your details to answer your message."
+    },
+    {
+      "type": "text",
+      "id": "privacy_link_label",
+      "label": "Privacy link label",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success title",
+      "default": "Message sent."
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "Thank you! We'll reply within 24 hours."
+    },
+    {
+      "type": "text",
+      "id": "error_text",
+      "label": "Error text",
+      "default": "Please check the highlighted fields and try again."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Shortcut",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping & Delivery"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Small text",
+          "default": "Production and delivery times"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PADLORE Contact"
+    }
+  ]
+}
+{% endschema %}
