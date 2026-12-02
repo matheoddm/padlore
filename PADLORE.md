@@ -612,3 +612,9 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   « Explore the collections » (+ « Create your own » caché tant que la page
   Customize n'existe pas). Footer en mode feuille sur ce modèle
   (`sheet_templates: page.about`). Pas de prénom / photo du fondateur.
+- **Pages Contact et About validées par le fondateur** (02/12/2026 ; About :
+  « juste génial »). Modèles assignés dans Shopify (contact, about). Leçon :
+  si Shopify refuse une section, le modèle JSON qui l'utilise est refusé aussi
+  → après correction, renvoyer aussi le modèle (le modifier légèrement).
+  Prochaine étape : produits test par le fondateur, puis page Collection,
+  fiche produit, Customize.
