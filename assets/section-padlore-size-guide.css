@@ -284,7 +284,7 @@
 }
 
 .padlore-sg .padlore-sg__button {
-  --color-button: 139, 92, 246;
+  --color-button: 124, 58, 237;
   --color-button-text: 255, 255, 255;
   color: rgb(var(--color-button-text));
   align-self: flex-start;
@@ -303,7 +303,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .padlore-sg .padlore-sg__button:hover {
-    --color-button: 124, 58, 237;
+    --color-button: 109, 40, 217;
   }
 }
 
@@ -467,13 +467,14 @@
 .padlore-sg__row-go {
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--padlore-violet, #8b5cf6);
+  /* deeper violet for small text: readable on the light background (WCAG AA) */
+  color: #7c3aed;
   opacity: 0;
   transition: opacity 250ms ease;
 }
 
 .padlore-sg__row[aria-pressed='true'] .padlore-sg__row-dim {
-  color: var(--padlore-violet, #8b5cf6);
+  color: #7c3aed;
 }
 
 .padlore-sg__row:focus-visible {

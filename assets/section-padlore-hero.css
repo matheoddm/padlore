@@ -292,7 +292,7 @@
 
 /* Main button: PADLORE violet with white text. */
 .padlore-hero .padlore-hero__button--primary {
-  --color-button: 139, 92, 246;
+  --color-button: 124, 58, 237;
   --color-button-text: 255, 255, 255;
   transition: background-color var(--duration-short) ease,
     box-shadow var(--duration-short) ease,
@@ -317,7 +317,7 @@
 /* Hover only on devices with a real pointer (no sticky hover on phones). */
 @media (hover: hover) and (pointer: fine) {
   .padlore-hero .padlore-hero__button--primary:hover {
-    --color-button: 124, 58, 237;
+    --color-button: 109, 40, 217;
   }
 
   .padlore-hero .padlore-hero__button--primary:hover .padlore-hero__arrow {

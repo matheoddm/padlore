@@ -470,26 +470,33 @@
   customElements.define('sticky-header', StickyHeader);
 {% endjavascript %}
 
+{%- liquid
+  # PADLORE: Organization data for search engines — real logo (theme file if
+  # none is set in the editor) and only the social links that are filled in.
+  assign org_same_as = ''
+  assign org_links = settings.social_instagram_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_twitter_link | split: '|'
+  for l in org_links
+    if l != blank
+      if org_same_as != ''
+        assign org_same_as = org_same_as | append: ','
+      endif
+      assign org_same_as = org_same_as | append: l | json
+    endif
+  endfor
+  if settings.logo
+    assign org_logo = settings.logo | image_url: width: 500 | prepend: 'https:'
+  else
+    assign org_logo = 'padlore-logo-dark.png' | asset_url | prepend: 'https:'
+  endif
+-%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
-    {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+    "logo": {{ org_logo | json }},
+    "sameAs": [{{ org_same_as }}],
+    "url": {{ request.origin | append: routes.root_url | json }}
   }
 </script>
 

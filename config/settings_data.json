@@ -19,7 +19,7 @@
             "background": "#F7F7FA",
             "background_gradient": "",
             "text": "#12121A",
-            "button": "#8B5CF6",
+            "button": "#7C3AED",
             "button_label": "#FFFFFF",
             "secondary_button_label": "#12121A",
             "shadow": "#12121A"
@@ -30,7 +30,7 @@
             "background": "#FFFFFF",
             "background_gradient": "",
             "text": "#12121A",
-            "button": "#8B5CF6",
+            "button": "#7C3AED",
             "button_label": "#FFFFFF",
             "secondary_button_label": "#12121A",
             "shadow": "#12121A"
@@ -52,7 +52,7 @@
             "background": "#D8D4E5",
             "background_gradient": "",
             "text": "#12121A",
-            "button": "#8B5CF6",
+            "button": "#7C3AED",
             "button_label": "#FFFFFF",
             "secondary_button_label": "#12121A",
             "shadow": "#12121A"

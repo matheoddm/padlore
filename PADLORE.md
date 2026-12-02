@@ -572,3 +572,12 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   identifiant ; CGV → repli sur « Terms of service »). Préparation juridique :
   `LEGAL_PREPARATION.md` (structures, `[À COMPLÉTER]`, `[À VÉRIFIER]`,
   checklist). Sources officielles inaccessibles depuis la session (réseau).
+- **Finitions accueil — phase 5, partie 1** (02/12/2026, sur audit validé) :
+  boutons violets en #7C3AED (survol #6D28D9) pour un contraste AA de 5,7
+  (option A choisie ; les titres et accents restent #8B5CF6) — schémas de
+  couleurs + boutons hero / customize / products / size guide ; petit texte
+  violet du Size Guide en #7C3AED ; `theme-color` = #12121A ; données
+  Organization pour Google (vrai logo + seulement les réseaux renseignés) ;
+  design Zen Japan du Size Guide allégé (205 → 135 Ko) + miniature dédiée
+  (9 Ko). Côté Shopify (fait par le fondateur) : titre, méta-description,
+  image de partage, texte alternatif du hero.

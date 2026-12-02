@@ -139,7 +139,7 @@
 
 /* Violet button (centered header) */
 .padlore-products .padlore-products__button {
-  --color-button: 139, 92, 246;
+  --color-button: 124, 58, 237;
   --color-button-text: 255, 255, 255;
   color: rgb(var(--color-button-text));
   gap: 0;
@@ -542,7 +542,7 @@
   }
 
   .padlore-products .padlore-products__button:hover {
-    --color-button: 124, 58, 237;
+    --color-button: 109, 40, 217;
   }
 
   .padlore-products__all:hover svg {

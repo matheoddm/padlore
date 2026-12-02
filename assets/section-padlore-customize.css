@@ -124,7 +124,7 @@
 
 /* Button: PADLORE violet with white text (like the hero's main button). */
 .padlore-customize .padlore-customize__button {
-  --color-button: 139, 92, 246;
+  --color-button: 124, 58, 237;
   --color-button-text: 255, 255, 255;
 }
 
@@ -142,7 +142,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .padlore-customize .padlore-customize__button:hover {
-    --color-button: 124, 58, 237;
+    --color-button: 109, 40, 217;
   }
 
   .padlore-customize .padlore-customize__button:hover .padlore-customize__arrow {
