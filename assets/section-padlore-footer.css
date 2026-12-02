@@ -1,0 +1,193 @@
+/* PADLORE — Footer ("Editorial signature") */
+
+.padlore-footer {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-footer__inner.page-width {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+}
+
+.padlore-footer__top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem 2.4rem;
+}
+
+.padlore-footer__brand {
+  grid-column: 1 / -1;
+}
+
+@media screen and (min-width: 990px) {
+  .padlore-footer__top {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    gap: 4rem;
+  }
+
+  .padlore-footer__brand {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Brand ---------- */
+
+.padlore-footer__logo {
+  display: inline-block;
+}
+
+.padlore-footer__logo img {
+  display: block;
+  width: 19rem;
+  height: auto;
+}
+
+.padlore-footer__logo:focus-visible,
+.padlore-footer__link:focus-visible,
+.padlore-footer__social-link:focus-visible {
+  outline: 0.2rem solid var(--padlore-violet, #8b5cf6);
+  outline-offset: 0.4rem;
+  border-radius: 0.4rem;
+}
+
+.padlore-footer__tagline {
+  margin: 1.6rem 0 0;
+  font-family: var(--font-heading-family);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.padlore-footer__social {
+  display: flex;
+  gap: 1rem;
+  margin: 2.6rem 0 0;
+  padding: 0;
+}
+
+.padlore-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  border: 0.15rem solid rgba(var(--color-foreground), 0.25);
+  color: rgb(var(--color-foreground));
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+
+.padlore-footer__social-link .svg-wrapper,
+.padlore-footer__social-link svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* ---------- Link columns ---------- */
+
+.padlore-footer__heading {
+  margin: 0 0 1.8rem;
+  font-family: var(--font-body-family);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.45);
+}
+
+.padlore-footer__col ul {
+  margin: 0;
+  padding: 0;
+}
+
+.padlore-footer__col li + li {
+  margin-top: 0.4rem;
+}
+
+.padlore-footer__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.8);
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.padlore-footer__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.3rem;
+  height: 0.1rem;
+  background-color: var(--padlore-violet, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-footer__link:hover {
+    color: rgb(var(--color-foreground));
+  }
+
+  .padlore-footer__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .padlore-footer__social-link:hover {
+    border-color: var(--padlore-violet, #8b5cf6);
+    background-color: var(--padlore-violet, #8b5cf6);
+  }
+}
+
+/* ---------- Bottom bar ---------- */
+
+.padlore-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 2.4rem;
+  margin-top: 5.6rem;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-footer__bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    margin-top: 4rem;
+  }
+}
+
+.padlore-footer__copyright {
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.5);
+}
+
+.padlore-footer__payment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.padlore-footer__payment .icon {
+  width: 3.8rem;
+  height: 2.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .padlore-footer__link,
+  .padlore-footer__link::after,
+  .padlore-footer__social-link {
+    transition: none;
+  }
+}

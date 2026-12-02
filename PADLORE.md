@@ -156,7 +156,7 @@ espace : la première maquette ChatGPT (hero texte à gauche, tapis à droite).
 | 5 | « Make it yours. » (`padlore-customize`) | noir | ✅ validé |
 | 6 | « Find your fit. » (`padlore-size-guide`, feuille posée) | blanc cassé | ✅ validé (30/11/2026) |
 | 7 | FAQ « Good to know. » (`padlore-faq`) | noir | ✅ validé (02/12/2026) |
-| — | Pied de page (Dawn, avec newsletter à retirer) | — | ❌ phase 5 |
+| — | Pied de page « Editorial signature » (`padlore-footer`, groupe footer) | noir | ⏳ à valider |
 
 **Fonctionnalités terminées** : style global (Syne/Manrope, schémas de
 couleurs, boutons) ; header avec trait violet et logo texte ; hero avec images
@@ -203,7 +203,8 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 - Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
 - Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : pied de page (phase 5, logo blanc
+**Prochaine étape** : valider le pied de page ; pages légales (Paramètres →
+Politiques) ; puis finitions phase 5 (accessibilité, SEO, perf). Ancienne note :
 prêt : `assets/padlore-logo-light.png`).
 
 ## Feuille de route
@@ -500,3 +501,11 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   icône + → − pilotée par la classe `is-open`. Lien « Still have questions?
   Contact us → » sous les questions (page Contact Shopify, réglable). Textes en
   réglages de section : compatibles Translate & Adapt.
+- **Pied de page** (`sections/padlore-footer.liquid`, 02/12/2026, direction A
+  « Editorial signature » choisie par Claude à la demande du fondateur) : logo
+  blanc + slogan + icônes Instagram/Facebook/TikTok (seulement si le lien est
+  renseigné dans Paramètres du thème → Réseaux sociaux), 3 colonnes Shop /
+  PADLORE / Legal (menus Shopify au choix, sinon liens par défaut ; Legal =
+  uniquement les politiques créées), © année + moyens de paiement réellement
+  activés. Newsletter de Dawn retirée (le fichier `sections/footer.liquid` de
+  Dawn reste disponible mais n'est plus utilisé).
