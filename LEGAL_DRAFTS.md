@@ -41,7 +41,7 @@ Questions? Contact us: [TO COMPLETE – contact email]
 
 ---
 
-## 2. Refund policy (Paramètres → Politiques → Politique de remboursement)
+## 2. Refund policy (Paramètres → Politiques → Politique de retour et de remboursement)
 
 --- DÉBUT ---
 
@@ -72,10 +72,10 @@ Ne rien changer pour l'instant : elle sera réécrite avec la structure de
 
 ---
 
-## 4. Page « Legal Notice » (Boutique en ligne → Pages → Ajouter une page)
+## 4. Legal Notice → politique native Shopify « Mention légale »
 
-- Titre : `Legal Notice`
-- **Identifiant (handle) : `legal-notice`** (en bas de la page, « Modifier le référencement »)
+(Paramètres → Politiques → Mention légale. Pas besoin de créer une page :
+le footer utilise directement cette politique.)
 
 --- DÉBUT ---
 
@@ -101,10 +101,11 @@ Publication director: [TO COMPLETE]
 
 ---
 
-## 5. Page « Terms of Sale » (Boutique en ligne → Pages → Ajouter une page)
+## 5. Terms of Sale → politique native Shopify « Conditions de service »
 
-- Titre : `Terms of Sale`
-- **Identifiant (handle) : `terms-of-sale`**
+(Paramètres → Politiques → Conditions de service. Shopify n'a pas de
+politique « CGV » séparée : le footer affiche celle-ci sous le nom
+« Terms of Sale ».)
 
 --- DÉBUT ---
 

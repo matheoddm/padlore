@@ -29,8 +29,8 @@ français doit être disponible **en français** `[À VÉRIFIER]` → prévoir l
 | Shipping & Delivery | Paramètres → Politiques → Politique d'expédition | `/policies/shipping-policy` | `shop.shipping_policy` |
 | Returns & Refunds | Paramètres → Politiques → Politique de remboursement | `/policies/refund-policy` | `shop.refund_policy` |
 | Privacy Policy | Paramètres → Politiques → Politique de confidentialité | `/policies/privacy-policy` | `shop.privacy_policy` |
-| Terms of Sale (CGV) | Page « Terms of Sale », identifiant `terms-of-sale` (ou politique Shopify « Terms of sale » si proposée ; à défaut « Conditions d'utilisation ») | `/pages/terms-of-sale` | politique `terms-of-sale` → page → `shop.terms_of_service` |
-| Legal Notice (mentions légales) | Politique Shopify « Legal notice » si proposée, sinon page identifiant `legal-notice` | `/policies/legal-notice` ou `/pages/legal-notice` | politique → page |
+| Terms of Sale (CGV) | Paramètres → Politiques → **Conditions de service** (pas de politique « CGV » séparée dans Shopify) | `/policies/terms-of-service` | politique `terms-of-sale` → page → `shop.terms_of_service` |
+| Legal Notice (mentions légales) | Paramètres → Politiques → **Mention légale** (native, confirmé) | `/policies/legal-notice` | politique → page |
 | Cookie Preferences | Paramètres → Confidentialité client → Bannière de cookies (activer) | — (ouvre le panneau Shopify) | `window.privacyBanner.showPreferences()` |
 | About Us | Boutique en ligne → Pages, identifiant `about` | `/pages/about` | `pages['about']` |
 | Contact Us | Pages, identifiant `contact`, modèle `page.contact` | `/pages/contact` | `pages['contact']` |
