@@ -1,0 +1,303 @@
+{% comment %}
+  PADLORE — About page ("the brand magazine")
+  One section, parts as movable blocks; each part has its own background:
+  - intro (dark): label, H1 with violet accent, text, wide image band
+  - manifesto (light sheet resting on the dark): label + statement whose
+    second half lights up when it appears
+  - name (dark): PAD. / LORE. with definitions + slogan
+  - index (light): numbered editorial list (up to 5 items)
+  - feeling (image): full-width image with a short line on top
+  - cta (dark): closing heading + two buttons
+  Every text and image is editable (Translate & Adapt ready). No claims.
+{% endcomment %}
+
+{{ 'section-padlore-about.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'padlore-reveal.js' | asset_url }}" defer="defer"></script>
+
+<div class="padlore-about color-{{ section.settings.dark_scheme }} gradient">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign heading = block.settings.heading | escape
+      assign accent = block.settings.heading_accent | strip | escape
+      if accent != blank and heading contains accent
+        assign accent_html = '<span class="padlore-about__accent">' | append: accent | append: '</span>'
+        assign heading = heading | replace_first: accent, accent_html
+      endif
+    -%}
+
+    {%- case block.type -%}
+      {%- when 'intro' -%}
+        <section class="padlore-about__intro" data-padlore-reveal {{ block.shopify_attributes }}>
+          <div class="padlore-about__intro-text page-width">
+            {%- if block.settings.label != blank -%}
+              <p class="padlore-about__label">{{ block.settings.label | escape }}</p>
+            {%- endif -%}
+            <h1 class="padlore-about__display">{{ heading | default: page.title }}</h1>
+            {%- if block.settings.text != blank -%}
+              <p class="padlore-about__lead">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+          <div class="padlore-about__band">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 2400
+                | image_tag:
+                  widths: '750, 1100, 1500, 1920, 2400',
+                  sizes: '(min-width: 1520px) 1400px, 94vw',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  class: 'padlore-about__band-img',
+                  alt: block.settings.image.alt
+              }}
+            {%- else -%}
+              <img
+                src="{{ 'padlore-design-zen-japan.webp' | asset_url }}"
+                alt="PADLORE Zen Japan design"
+                width="1600"
+                height="534"
+                class="padlore-about__band-img"
+                fetchpriority="high"
+              >
+            {%- endif -%}
+          </div>
+        </section>
+
+      {%- when 'manifesto' -%}
+        <section class="padlore-about__sheet-frame" {{ block.shopify_attributes }}>
+          <div class="padlore-about__sheet color-{{ section.settings.light_scheme }} gradient" data-padlore-reveal>
+            {%- if block.settings.label != blank -%}
+              <p class="padlore-about__label">{{ block.settings.label | escape }}</p>
+            {%- endif -%}
+            <p class="padlore-about__manifesto">
+              {{ block.settings.text_1 | escape }}
+              {%- if block.settings.text_2 != blank %}
+                <span class="padlore-about__manifesto-soft">{{ block.settings.text_2 | escape }}</span>
+              {%- endif -%}
+            </p>
+          </div>
+        </section>
+
+      {%- when 'name' -%}
+        <section class="padlore-about__name page-width" data-padlore-reveal {{ block.shopify_attributes }}>
+          <div class="padlore-about__word-col">
+            <p class="padlore-about__word" aria-hidden="true">
+              {{- block.settings.word_1 | escape -}}<span class="padlore-about__dot">.</span>
+            </p>
+            <h2 class="padlore-about__def-title">
+              <span class="visually-hidden">{{ block.settings.word_1 | escape }}: </span>
+              {{- block.settings.title_1 | escape -}}
+            </h2>
+            <p class="padlore-about__def">{{ block.settings.text_1 | escape }}</p>
+          </div>
+          <div class="padlore-about__word-col padlore-about__word-col--2">
+            <p class="padlore-about__word padlore-about__word--soft" aria-hidden="true">
+              {{- block.settings.word_2 | escape -}}<span class="padlore-about__dot">.</span>
+            </p>
+            <h2 class="padlore-about__def-title">
+              <span class="visually-hidden">{{ block.settings.word_2 | escape }}: </span>
+              {{- block.settings.title_2 | escape -}}
+            </h2>
+            <p class="padlore-about__def">{{ block.settings.text_2 | escape }}</p>
+          </div>
+          {%- if block.settings.slogan != blank -%}
+            {%- liquid
+              assign slogan = block.settings.slogan | escape
+              assign slogan_soft = block.settings.slogan_soft | strip | escape
+              if slogan_soft != blank and slogan contains slogan_soft
+                assign soft_html = '<span class="padlore-about__soft">' | append: slogan_soft | append: '</span>'
+                assign slogan = slogan | replace_first: slogan_soft, soft_html
+              endif
+            -%}
+            <p class="padlore-about__slogan">{{ slogan }}</p>
+          {%- endif -%}
+        </section>
+
+      {%- when 'index' -%}
+        <section class="padlore-about__index color-{{ section.settings.light_scheme }} gradient" {{ block.shopify_attributes }}>
+          <div class="page-width" data-padlore-reveal>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="padlore-about__title">{{ heading }}</h2>
+            {%- endif -%}
+            <ol class="padlore-about__list list-unstyled" role="list">
+              {%- assign n = 0 -%}
+              {%- for i in (1..5) -%}
+                {%- assign t_key = 'item_title_' | append: i -%}
+                {%- assign x_key = 'item_text_' | append: i -%}
+                {%- if block.settings[t_key] != blank -%}
+                  {%- assign n = n | plus: 1 -%}
+                  <li class="padlore-about__row" style="--i: {{ n }};">
+                    <span class="padlore-about__num" aria-hidden="true">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+                    <h3 class="padlore-about__row-title">{{ block.settings[t_key] | escape }}</h3>
+                    <p class="padlore-about__row-text">{{ block.settings[x_key] | escape }}</p>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ol>
+          </div>
+        </section>
+
+      {%- when 'feeling' -%}
+        <section class="padlore-about__feeling" {{ block.shopify_attributes }}>
+          <div class="padlore-about__feeling-media" aria-hidden="true">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 2400
+                | image_tag:
+                  widths: '750, 1100, 1500, 1920, 2400',
+                  sizes: '100vw',
+                  loading: 'lazy',
+                  alt: ''
+              }}
+            {%- else -%}
+              <img src="{{ 'padlore-sg-desk.webp' | asset_url }}" alt="" width="1774" height="887" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="padlore-about__feeling-text page-width" data-padlore-reveal>
+            <p class="padlore-about__feeling-line">
+              {{ block.settings.text_1 | escape }}
+              {%- if block.settings.text_2 != blank %}
+                <span class="padlore-about__soft">{{ block.settings.text_2 | escape }}</span>
+              {%- endif -%}
+            </p>
+          </div>
+        </section>
+
+      {%- when 'cta' -%}
+        <section class="padlore-about__cta page-width" data-padlore-reveal {{ block.shopify_attributes }}>
+          <h2 class="padlore-about__title padlore-about__title--center">{{ heading }}</h2>
+          <div class="padlore-about__buttons">
+            {%- if block.settings.button_1 != blank -%}
+              <a href="{{ block.settings.link_1 | default: routes.collections_url }}" class="button button--primary padlore-about__button">
+                {{- block.settings.button_1 | escape -}}
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10h11.5M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {%- endif -%}
+            {%- if block.settings.button_2 != blank and block.settings.link_2 != blank -%}
+              <a href="{{ block.settings.link_2 }}" class="button button--secondary padlore-about__button padlore-about__button--ghost">
+                {{- block.settings.button_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        </section>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "PADLORE About",
+  "class": "section-padlore-about",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "dark_scheme",
+      "label": "Dark parts",
+      "default": "scheme-3"
+    },
+    {
+      "type": "color_scheme",
+      "id": "light_scheme",
+      "label": "Light parts",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "intro",
+      "name": "Intro (dark)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Small label", "default": "About PADLORE" },
+        { "type": "text", "id": "heading", "label": "Heading (H1)", "default": "Every desk tells a story." },
+        { "type": "text", "id": "heading_accent", "label": "Words in violet", "default": "story." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "PADLORE turns the most ordinary object on your desk into something that feels like yours." },
+        { "type": "image_picker", "id": "image", "label": "Wide image", "info": "Wide image (about 3:1). If empty, the Zen Japan design is used." }
+      ]
+    },
+    {
+      "type": "manifesto",
+      "name": "Manifesto (light)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Small label", "default": "Why we exist" },
+        { "type": "textarea", "id": "text_1", "label": "Statement", "default": "We spend hours at our desks — working, playing, studying, creating." },
+        { "type": "textarea", "id": "text_2", "label": "Second part (lights up)", "default": "That space should feel like yours, not like everyone else's." }
+      ]
+    },
+    {
+      "type": "name",
+      "name": "The name (dark)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "word_1", "label": "Word 1", "default": "PAD" },
+        { "type": "text", "id": "title_1", "label": "Word 1 title", "default": "The surface" },
+        { "type": "textarea", "id": "text_1", "label": "Word 1 text", "default": "The object you touch every day. Where the work, the play and the ideas happen." },
+        { "type": "text", "id": "word_2", "label": "Word 2", "default": "LORE" },
+        { "type": "text", "id": "title_2", "label": "Word 2 title", "default": "The story" },
+        { "type": "textarea", "id": "text_2", "label": "Word 2 text", "default": "The world, the imagination and the meaning behind something." },
+        { "type": "text", "id": "slogan", "label": "Slogan", "default": "Your Pad. Your Story." },
+        { "type": "text", "id": "slogan_soft", "label": "Slogan words in lavender", "default": "Your Story." }
+      ]
+    },
+    {
+      "type": "index",
+      "name": "What makes PADLORE (light)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "What makes PADLORE." },
+        { "type": "text", "id": "heading_accent", "label": "Words in violet", "default": "PADLORE." },
+        { "type": "text", "id": "item_title_1", "label": "Item 1 title", "default": "Art worlds" },
+        { "type": "textarea", "id": "item_text_1", "label": "Item 1 text", "default": "Collections built around distinct visual universes, not random prints." },
+        { "type": "text", "id": "item_title_2", "label": "Item 2 title", "default": "30 sizes" },
+        { "type": "textarea", "id": "item_text_2", "label": "Item 2 text", "default": "From a compact mouse pad to a full desk mat — one for every setup." },
+        { "type": "text", "id": "item_title_3", "label": "Item 3 title", "default": "Your own design" },
+        { "type": "textarea", "id": "item_text_3", "label": "Item 3 text", "default": "Upload an image or artwork and turn it into a mat that's truly yours." },
+        { "type": "text", "id": "item_title_4", "label": "Item 4 title", "default": "Printed to order" },
+        { "type": "textarea", "id": "item_text_4", "label": "Item 4 text", "default": "Every mat is printed for you, once you order it." },
+        { "type": "text", "id": "item_title_5", "label": "Item 5 title", "default": "For every desk" },
+        { "type": "textarea", "id": "item_text_5", "label": "Item 5 text", "default": "Gaming, work, study or creation — PADLORE isn't only for gamers." }
+      ]
+    },
+    {
+      "type": "feeling",
+      "name": "Feeling (image)",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image", "info": "A desk setup. The image is darkened so the text stays readable." },
+        { "type": "textarea", "id": "text_1", "label": "Line", "default": "A desk you're happy to sit at." },
+        { "type": "textarea", "id": "text_2", "label": "Second line (lavender)", "default": "A setup you're proud of." }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Closing (dark)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Find the one that tells your story." },
+        { "type": "text", "id": "heading_accent", "label": "Words in violet", "default": "your story." },
+        { "type": "text", "id": "button_1", "label": "Button 1", "default": "Explore the collections" },
+        { "type": "url", "id": "link_1", "label": "Button 1 link", "info": "Default: all collections." },
+        { "type": "text", "id": "button_2", "label": "Button 2", "default": "Create your own" },
+        { "type": "url", "id": "link_2", "label": "Button 2 link", "info": "Hidden until a link is chosen (e.g. the Customize page)." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PADLORE About",
+      "blocks": [
+        { "type": "intro" },
+        { "type": "manifesto" },
+        { "type": "name" },
+        { "type": "index" },
+        { "type": "feeling" },
+        { "type": "cta" }
+      ]
+    }
+  ]
+}
+{% endschema %}

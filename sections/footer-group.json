@@ -16,7 +16,8 @@
         "padding_top": 56,
         "padding_bottom": 28,
         "style_home": "sheet",
-        "style_pages": "flat"
+        "style_pages": "flat",
+        "sheet_templates": "page.about"
       }
     }
   },

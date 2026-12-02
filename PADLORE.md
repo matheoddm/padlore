@@ -602,3 +602,13 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   d'erreur, note RGPD + lien Privacy Policy. Champs en 16 px (pas de zoom sur
   téléphone). Footer : teinte des pages claires corrigée (background-attachment
   fixe de Dawn) + padlore-reveal.js chargé par le footer et le contact.
+- **Page About** (02/12/2026, structure « magazine de la marque » validée) :
+  `sections/padlore-about.liquid` + `assets/section-padlore-about.css`, modèle
+  `templates/page.about.json`. 6 blocs déplaçables : intro sombre (H1 « Every
+  desk tells a story. » + bandeau design Zen Japan), manifeste sur feuille
+  claire (2e phrase qui s'éclaire), PAD. / LORE. + slogan, index 01–05 (faits
+  validés par le fondateur uniquement), image « A desk you're happy to sit
+  at. » (photo du hero en attendant une image dédiée), fin sombre avec
+  « Explore the collections » (+ « Create your own » caché tant que la page
+  Customize n'existe pas). Footer en mode feuille sur ce modèle
+  (`sheet_templates: page.about`). Pas de prénom / photo du fondateur.

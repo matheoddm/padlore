@@ -1,0 +1,464 @@
+/* PADLORE — About page ("the brand magazine") */
+
+.padlore-about {
+  overflow: hidden;
+  font-variant-numeric: lining-nums;
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-about .page-width {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+}
+
+.padlore-about__accent {
+  color: var(--padlore-violet, #8b5cf6);
+}
+
+.padlore-about__soft {
+  color: var(--padlore-lavender, #d8d4e5);
+}
+
+.padlore-about__label {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.62);
+}
+
+.padlore-about__title {
+  margin: 0;
+  font-size: clamp(3.4rem, 4.2vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__title--center {
+  text-align: center;
+}
+
+/* ---------- 1. Intro (dark) ---------- */
+
+.padlore-about__intro {
+  padding-top: clamp(5.6rem, 9vw, 12rem);
+  text-align: center;
+}
+
+.padlore-about__display {
+  margin: 2.2rem 0 0;
+  font-size: clamp(4.6rem, 8.4vw, 12.8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__lead {
+  max-width: 46ch;
+  margin: 2.6rem auto 0;
+  font-size: clamp(1.6rem, 1.4vw, 1.9rem);
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.padlore-about__band {
+  max-width: 140rem;
+  height: clamp(20rem, 32vw, 46rem);
+  margin: clamp(4rem, 6vw, 8rem) 1.2rem 0;
+  overflow: hidden;
+  border-radius: 2rem 2rem 0 0;
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-about__band {
+    margin-left: clamp(1.6rem, 2.2vw, 3.2rem);
+    margin-right: clamp(1.6rem, 2.2vw, 3.2rem);
+    border-radius: 2.4rem 2.4rem 0 0;
+  }
+}
+
+@media screen and (min-width: 1500px) {
+  .padlore-about__band {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.padlore-about__band-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 2. Manifesto (light sheet resting on the dark) ---------- */
+
+.padlore-about__sheet-frame {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-about__sheet-frame {
+    padding: 0 clamp(1.6rem, 2.2vw, 3.2rem);
+  }
+}
+
+.padlore-about__sheet {
+  max-width: 152rem;
+  margin: -4rem auto 0;
+  padding: clamp(4.8rem, 8vw, 11rem) clamp(2.4rem, 7vw, 12rem);
+  border-radius: 2rem;
+  box-shadow: 0 0 0 0.1rem rgba(255, 255, 255, 0.04), 0 3.2rem 8rem -3.2rem rgba(0, 0, 0, 0.6);
+}
+
+/* phones: 1.2rem frame + 1.2rem = 2.4rem from the screen edge */
+@media screen and (max-width: 749px) {
+  .padlore-about__sheet {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-about__sheet {
+    border-radius: 2.4rem;
+  }
+}
+
+.padlore-about__manifesto {
+  max-width: 24ch;
+  margin: 2.2rem 0 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.6rem, 3.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__manifesto-soft {
+  color: rgba(var(--color-foreground), 0.4);
+}
+
+/* ---------- 3. The name (dark) ---------- */
+
+.padlore-about__name {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  padding-top: clamp(6rem, 9vw, 12rem);
+  padding-bottom: clamp(6rem, 9vw, 12rem);
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-about__name {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem clamp(2.4rem, 4vw, 6.4rem);
+  }
+}
+
+.padlore-about__word-col {
+  min-width: 0;
+}
+
+.padlore-about__word {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(6.4rem, 7.6vw, 13rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__word--soft {
+  color: var(--padlore-lavender, #d8d4e5);
+}
+
+.padlore-about__dot {
+  color: var(--padlore-violet, #8b5cf6);
+}
+
+.padlore-about__def-title {
+  margin: 2.4rem 0 0;
+  font-family: var(--font-body-family);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__def {
+  max-width: 34ch;
+  margin: 0.8rem 0 0;
+  font-size: 1.7rem;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.74);
+}
+
+.padlore-about__slogan {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 2.8rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.6rem, 3.4vw, 4.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* ---------- 4. Index (light) ---------- */
+
+.padlore-about__index {
+  padding-top: clamp(6rem, 8vw, 11rem);
+  padding-bottom: clamp(6rem, 8vw, 11rem);
+}
+
+.padlore-about__list {
+  margin: 3.6rem 0 0;
+  padding: 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.12);
+}
+
+.padlore-about__row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.6rem 1.6rem;
+  align-items: baseline;
+  padding: 2.2rem 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.12);
+}
+
+@media screen and (min-width: 750px) {
+  .padlore-about__row {
+    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 2rem;
+  }
+}
+
+.padlore-about__num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+.padlore-about__row-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.7vw, 2.4rem);
+  font-weight: 700;
+  color: rgb(var(--color-foreground));
+}
+
+.padlore-about__row-text {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-about__row-text {
+    grid-column: 2;
+  }
+}
+
+/* ---------- 5. Feeling (image) ---------- */
+
+.padlore-about__feeling {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(38rem, 46vw, 62rem);
+  padding: 6rem 0;
+  text-align: center;
+  isolation: isolate;
+}
+
+.padlore-about__feeling-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.padlore-about__feeling-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.padlore-about__feeling-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 18, 26, 0.55), rgba(18, 18, 26, 0.78));
+}
+
+.padlore-about__feeling-line {
+  max-width: 18ch;
+  margin: 0 auto;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.8rem, 4vw, 5.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+/* ---------- 6. Closing (dark) ---------- */
+
+.padlore-about__cta {
+  padding-top: clamp(7rem, 9vw, 12rem);
+  padding-bottom: clamp(7rem, 9vw, 12rem);
+}
+
+.padlore-about__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 3.4rem;
+}
+
+.padlore-about__button {
+  gap: 1rem;
+}
+
+.padlore-about .padlore-about__button.button--primary {
+  --color-button: 124, 58, 237;
+  --color-button-text: 255, 255, 255;
+}
+
+.padlore-about .padlore-about__button--ghost {
+  --color-button: 255, 255, 255;
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 0;
+}
+
+.padlore-about__button svg {
+  transition: transform 300ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@media screen and (max-width: 749px) {
+  .padlore-about__buttons .button {
+    width: 100%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .padlore-about .padlore-about__button.button--primary:hover {
+    --color-button: 109, 40, 217;
+  }
+
+  .padlore-about__button:hover svg {
+    transform: translateX(0.4rem);
+  }
+
+  .padlore-about .padlore-about__button--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ---------- Motion: once, when each part appears ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Intro: text rises, the image band settles */
+  .padlore-about__intro[data-motion='on'] .padlore-about__intro-text {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 800ms ease, transform 900ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-about__intro[data-motion='on'] .padlore-about__band-img {
+    transform: scale(1.06);
+    transition: transform 1600ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-about__intro.is-revealed .padlore-about__intro-text,
+  .padlore-about__intro.is-revealed .padlore-about__band-img {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Manifesto: the sheet settles, the second sentence lights up */
+  .padlore-about__sheet[data-motion='on'] {
+    transform: translateY(3.2rem);
+    transition: transform 900ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-about__sheet[data-motion='on'] .padlore-about__manifesto-soft {
+    color: rgba(var(--color-foreground), 0.25);
+    transition: color 1400ms ease 600ms;
+  }
+
+  .padlore-about__sheet.is-revealed {
+    transform: none;
+  }
+
+  .padlore-about__sheet.is-revealed .padlore-about__manifesto-soft {
+    color: rgb(var(--color-foreground));
+  }
+
+  /* The name: PAD slides from the left, LORE from the right */
+  .padlore-about__name[data-motion='on'] .padlore-about__word {
+    opacity: 0;
+    transform: translateX(-3.2rem);
+    transition: opacity 700ms ease, transform 1000ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-about__name[data-motion='on'] .padlore-about__word--soft {
+    transform: translateX(3.2rem);
+    transition-delay: 120ms;
+  }
+
+  .padlore-about__name.is-revealed .padlore-about__word {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Index: rows appear one by one */
+  [data-motion='on'] .padlore-about__row {
+    opacity: 0;
+    transform: translateY(1.2rem);
+    transition: opacity 600ms ease, transform 700ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .is-revealed .padlore-about__row {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Feeling + closing: soft rise */
+  .padlore-about__feeling-text[data-motion='on'],
+  .padlore-about__cta[data-motion='on'] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 800ms ease, transform 900ms var(--padlore-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .padlore-about__feeling-text.is-revealed,
+  .padlore-about__cta.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion: the manifesto is simply fully readable. */
+@media (prefers-reduced-motion: reduce) {
+  .padlore-about__manifesto-soft {
+    color: rgb(var(--color-foreground));
+  }
+
+  .padlore-about__button svg {
+    transition: none;
+  }
+}

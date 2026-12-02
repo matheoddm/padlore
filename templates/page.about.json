@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "about": {
+      "type": "padlore-about",
+      "blocks": {
+        "intro": {
+          "type": "intro",
+          "settings": {}
+        },
+        "manifesto": {
+          "type": "manifesto",
+          "settings": {}
+        },
+        "name": {
+          "type": "name",
+          "settings": {}
+        },
+        "index": {
+          "type": "index",
+          "settings": {}
+        },
+        "feeling": {
+          "type": "feeling",
+          "settings": {
+            "image": "shopify://shop_images/padlore-hero-desktop-zen-japan.png"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "link_1": "/collections"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "manifesto",
+        "name",
+        "index",
+        "feeling",
+        "cta"
+      ],
+      "settings": {
+        "dark_scheme": "scheme-3",
+        "light_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "about"
+  ]
+}
