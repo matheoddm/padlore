@@ -195,25 +195,55 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
   machine washable » (à confirmer par le fournisseur). Délais de livraison
   également à reconfirmer.
 
-**À faire par le fondateur dans Shopify**
-- Créer les pages « Size Guide » (bouton de « Find your fit. » et ligne
-  « 30 Sizes ») ; créer les 6 collections et relier les 4 cartes.
-- Ajouter des produits (4 pour « Featured designs. ») et, pour chaque design,
-  le design à plat (+ autres formats) dans « Find your fit. ».
-- Image pour « Make it yours. » ; délais de livraison confirmés pour la FAQ.
-- Attendre 2 minutes après un envoi de Claude avant d'enregistrer dans l'éditeur.
+**✅ To-do du fondateur (liste à jour au 02/12/2026, à relire à chaque reprise)**
 
-**Pour le pied de page** : renseigner Instagram/Facebook/TikTok/Pinterest
-(Paramètres du thème → Réseaux sociaux) ; créer les pages About / Contact et
-les politiques (Paramètres → Politiques : expédition, remboursement,
-confidentialité, conditions, mentions légales) — chaque lien n'apparaît que
-si la page existe ; optionnel : menus « Footer » et « Footer legal »
-(Navigation) pour choisir/traduire les liens ; bannière cookies Shopify
-(Paramètres → Confidentialité client) pour le lien « Cookie preferences ».
+Boutique / contenu
+- [ ] Créer les 6 collections et relier les 4 cartes de l'accueil.
+- [ ] Ajouter des produits (4 pour « Featured designs. ») et, pour chaque
+      design, le design à plat (+ autres formats) dans « Find your fit. ».
+- [ ] Image pour « Make it yours. ».
+- [ ] Confirmer avec le fournisseur : délais de livraison, « lavable en
+      machine », matière / épaisseur.
+- [ ] Toujours attendre 2 minutes après un envoi de Claude avant
+      d'enregistrer dans l'éditeur.
 
-**Prochaine étape** : valider le pied de page sur la boutique ; pages légales (Paramètres →
-Politiques) ; puis finitions phase 5 (accessibilité, SEO, perf). Ancienne note :
-prêt : `assets/padlore-logo-light.png`).
+Pied de page (02/12 : les 8 liens s'affichent ✅)
+- [ ] Réseaux sociaux : Thèmes → Personnaliser → ⚙️ Paramètres du thème →
+      Réseaux sociaux → coller les adresses Instagram / Facebook / TikTok /
+      Pinterest (laisser vide un compte inexistant).
+- [ ] Markets : ajouter les pays (France / UE, Royaume-Uni, États-Unis,
+      Canada, Australie, Nouvelle-Zélande) + passer la devise en EUR. Cela fait
+      apparaître le sélecteur pays/devise ET la bannière cookies
+      (« Cookie Preferences »). Puis cliquer sur le lien pour vérifier qu'il
+      ouvre bien le panneau Shopify.
+- [ ] Bannière cookies : laissée en « paramètres automatisés » (Couleurs :
+      Clair, Position : En bas, au centre). Adapter son texte (il parle de
+      publicités) avant le lancement.
+- [ ] Paiements (au lancement, avec SIREN + compte bancaire) : Paramètres →
+      Paiements → Shopify Payments / PayPal ; les logos s'affichent seuls.
+- [ ] Politiques « Retour et remboursement » et « Conditions de service » :
+      une seule phrase provisoire pour l'instant, à remplacer par les vrais
+      textes. Vérifier aussi « Politique d'expédition » et « Mention légale »
+      (contenu provisoire ou automatique ?).
+- [ ] « Coordonnées » (Paramètres → Politiques) : à remplir quand l'adresse et
+      le SIREN seront connus.
+
+Juridique / administratif avant le lancement (détails : `LEGAL_PREPARATION.md` §7)
+- [ ] Statut juridique, SIREN, immatriculation, adresse pro, régime de TVA.
+- [ ] E-mail + téléphone de contact pro ; directeur de la publication.
+- [ ] Adhésion à un médiateur de la consommation.
+- [ ] Nom / pays du fournisseur ; traitement des adresses et images clients.
+- [ ] Qui paie les frais de retour et les droits de douane.
+- [ ] Rédiger et relire : mentions légales, CGV (anglais + français),
+      confidentialité, remboursement, expédition (brouillons :
+      `LEGAL_DRAFTS.md`).
+- [ ] Fonction de rétractation en ligne (obligatoire depuis le 19/06/2026) :
+      étape à construire avec Claude.
+- [ ] Pays EPR / éco-organisme (question au fournisseur).
+
+**Prochaine étape** : réseaux sociaux du footer (dès que le fondateur a les
+liens), puis finitions phase 5 (accessibilité, SEO, performance) ; plus tard :
+Markets + EUR, page de rétractation, configurateur « Customize ».
 
 ## Feuille de route
 
