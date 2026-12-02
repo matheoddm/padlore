@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "customizer": {
+      "type": "padlore-customizer",
+      "settings": {
+        "default_size": "80x30",
+        "layout": "sheet",
+        "color_scheme": "scheme-1",
+        "surround_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "customizer"
+  ]
+}

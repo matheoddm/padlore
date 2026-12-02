@@ -1,0 +1,617 @@
+{% comment %}
+  PADLORE — Customize page ("Create your mat.")
+  - Preview: the size guide's desk (to scale), held in view (left on computers,
+    stuck to the top on phones). Desk preview / Design preview (mat alone).
+  - Steps: 1 upload (JPG/PNG, drag and drop), 2 size (real variants of the
+    chosen product, real prices, cm | in), 3 make it fit (drag, pinch, zoom,
+    nudge, rotate 90°, center, reset), 4 review (quality, price, confirmation,
+    add to cart).
+  - Sizes: each line of "Sizes" is matched with the product variant whose title
+    holds the same size (e.g. "80 × 30 cm"). Without a product: preview only.
+  - Files sent with the cart line (line item properties): print file made from
+    the original image, the original, a preview, and the settings.
+  - Behaviour: assets/padlore-customizer.js. Desk, chips and switch styles come
+    from section-padlore-size-guide.css.
+{% endcomment %}
+
+{{ 'section-padlore-size-guide.css' | asset_url | stylesheet_tag }}
+{{ 'section-padlore-customizer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'padlore-customizer.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #PadloreCustomizer-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.65 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.65 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #PadloreCustomizer-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign product = section.settings.product
+  assign size_lines = section.settings.sizes | newline_to_br | split: '<br />'
+  assign default_size = section.settings.default_size | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' '
+
+  assign unit = section.settings.unit_default | default: 'auto'
+  assign unit_auto = false
+  if unit == 'auto'
+    assign unit_auto = true
+    assign unit = 'cm'
+    assign country = localization.country.iso_code
+    if country == 'US' or country == 'LR' or country == 'MM'
+      assign unit = 'in'
+    endif
+  endif
+
+  assign heading = section.settings.heading | escape
+  assign accent = section.settings.heading_accent | strip | escape
+  if accent != blank and heading contains accent
+    assign accent_html = '<span class="padlore-cz__accent">' | append: accent | append: '</span>'
+    assign heading = heading | replace_first: accent, accent_html
+  endif
+
+  assign can_buy = false
+  if product != blank
+    assign can_buy = true
+  endif
+  assign added_text = 'padlore.customizer.text_added' | t | escape | append: ' <a href="' | append: routes.cart_url | append: '">' | append: 'padlore.customizer.text_view_cart' | t | escape | append: '</a>'
+-%}
+
+{%- capture icon_upload -%}
+  <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endcapture -%}
+{%- capture icon_check -%}
+  <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endcapture -%}
+{%- capture quality_badge -%}
+  <span class="padlore-cz__quality" data-cz-quality hidden><span class="padlore-cz__dot" aria-hidden="true"></span><span data-cz-quality-text></span></span>
+{%- endcapture -%}
+
+<div class="padlore-cz-frame padlore-cz-frame--{{ section.settings.layout }} color-{{ section.settings.surround_scheme }} gradient">
+  <div
+    id="PadloreCustomizer-{{ section.id }}"
+    class="padlore-cz color-{{ section.settings.color_scheme }} gradient"
+    data-padlore-cz
+    data-desk-width="160"
+    data-sg-unit="{{ unit }}"
+    {% if unit_auto %}data-sg-unit-auto{% endif %}
+    data-q-excellent="{{ section.settings.q_excellent }}"
+    data-q-acceptable="{{ section.settings.q_acceptable }}"
+    data-max-mb="{{ section.settings.max_mb }}"
+    data-label-excellent="{{ section.settings.label_excellent | escape }}"
+    data-label-acceptable="{{ section.settings.label_acceptable | escape }}"
+    data-label-low="{{ section.settings.label_low | escape }}"
+    data-help-excellent="{{ section.settings.help_excellent | escape }}"
+    data-help-acceptable="{{ section.settings.help_acceptable | escape }}"
+    data-help-low="{{ section.settings.help_low | escape }}"
+    data-error-type="{{ 'padlore.customizer.error_type' | t | escape }}"
+    data-error-size="{{ 'padlore.customizer.error_size' | t | escape }}"
+    data-error-read="{{ 'padlore.customizer.error_read' | t | escape }}"
+    data-text-preparing="{{ 'padlore.customizer.text_preparing' | t | escape }}"
+    data-text-uploading="{{ 'padlore.customizer.text_uploading' | t | escape }}"
+    data-text-added="{{ added_text | escape }}"
+    data-text-failed="{{ 'padlore.customizer.text_failed' | t | escape }}"
+  >
+    <div class="padlore-cz__inner page-width">
+      <div class="padlore-cz__stage">
+        <div class="padlore-cz__bar">
+          <div class="padlore-sg__units padlore-cz__modes" role="group" aria-label="{{ 'padlore.customizer.preview_label' | t | escape }}">
+            <button type="button" class="padlore-sg__unit" data-cz-mode="desk" aria-pressed="true">{{ 'padlore.customizer.mode_desk' | t | escape }}</button>
+            <button type="button" class="padlore-sg__unit" data-cz-mode="design" aria-pressed="false">{{ 'padlore.customizer.mode_design' | t | escape }}</button>
+          </div>
+          {{ quality_badge }}
+        </div>
+
+        <div class="padlore-sg__scene padlore-cz__scene" data-cz-scene style="background-image: url('{{ 'padlore-sg-desk.webp' | asset_url }}');">
+          <div
+            class="padlore-sg__item padlore-sg__mat padlore-cz__mat"
+            data-cz-mat
+            role="img"
+            aria-label="{{ 'padlore.customizer.mat_label' | t | escape }}"
+          >
+            <canvas class="padlore-cz__canvas" data-cz-canvas></canvas>
+            <button type="button" class="padlore-cz__empty" data-cz-pick>
+              {{- icon_upload -}}
+              <span>{{ 'padlore.customizer.empty_label' | t | escape }}</span>
+            </button>
+          </div>
+          <div class="padlore-sg__item padlore-sg__keyboard" data-cz-keyboard>
+            <img src="{{ 'padlore-sg-kb.webp' | asset_url }}" alt="" width="1100" height="327">
+          </div>
+          <div class="padlore-sg__item padlore-sg__mouse" data-cz-mouse>
+            <img src="{{ 'padlore-sg-mouse.webp' | asset_url }}" alt="" width="586" height="1100">
+          </div>
+          <span class="padlore-cz__ruler" data-cz-ruler-w aria-hidden="true"></span>
+          <span class="padlore-cz__ruler padlore-cz__ruler--h" data-cz-ruler-h aria-hidden="true"></span>
+          <span class="padlore-cz__quality padlore-cz__quality--scene" data-cz-quality hidden><span class="padlore-cz__dot" aria-hidden="true"></span><span data-cz-quality-text></span></span>
+          <span class="padlore-sg__label" data-cz-label aria-live="polite"></span>
+          <span class="padlore-cz__hint" data-cz-hint>{{ 'padlore.customizer.hint' | t | escape }}</span>
+        </div>
+      </div>
+
+      <div class="padlore-cz__panel">
+        <div class="padlore-cz__intro">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="padlore-cz__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 class="padlore-cz__heading">{{ heading | default: page.title }}</h1>
+          {%- if section.settings.text != blank -%}
+            <p class="padlore-cz__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <ol class="padlore-cz__steps">
+          {%- comment -%} 1 — Upload {%- endcomment -%}
+          <li class="padlore-cz__step" data-cz-step="1">
+            <div class="padlore-cz__step-head">
+              <span class="padlore-cz__num" aria-hidden="true"><span>1</span>{{ icon_check }}</span>
+              <h2 class="padlore-cz__step-title">{{ section.settings.step_1 | escape }}</h2>
+            </div>
+            <input type="file" accept="image/jpeg,image/png" data-cz-input hidden>
+            <button type="button" class="padlore-cz__drop" data-cz-drop data-cz-pick>
+              <span class="padlore-cz__drop-icon">{{ icon_upload }}</span>
+              <span class="padlore-cz__drop-text">
+                <span class="padlore-cz__drop-title">
+                  <span class="padlore-cz__only-mouse">{{ 'padlore.customizer.drop_title' | t | escape }}</span>
+                  <span class="padlore-cz__only-touch">{{ 'padlore.customizer.drop_title_touch' | t | escape }}</span>
+                </span>
+                <span class="padlore-cz__drop-sub">
+                  <span class="padlore-cz__only-mouse"><u>{{ 'padlore.customizer.drop_browse' | t | escape }}</u></span>
+                  <span class="padlore-cz__only-touch">{{ 'padlore.customizer.drop_browse_touch' | t | escape }}</span>
+                </span>
+                <span class="padlore-cz__drop-meta">{{ 'padlore.customizer.drop_meta' | t | escape }}</span>
+              </span>
+            </button>
+            <div class="padlore-cz__file" data-cz-file hidden>
+              <span class="padlore-cz__file-thumb" data-cz-file-thumb></span>
+              <span class="padlore-cz__file-info">
+                <span class="padlore-cz__file-name" data-cz-file-name></span>
+                <span class="padlore-cz__file-meta" data-cz-file-meta></span>
+              </span>
+              <button type="button" class="padlore-cz__btn" data-cz-pick>{{ 'padlore.customizer.replace_label' | t | escape }}</button>
+            </div>
+            <p class="padlore-cz__error" data-cz-error role="alert"></p>
+          </li>
+
+          {%- comment -%} 2 — Size {%- endcomment -%}
+          <li class="padlore-cz__step" data-cz-step="2">
+            <div class="padlore-cz__step-head">
+              <span class="padlore-cz__num" aria-hidden="true"><span>2</span>{{ icon_check }}</span>
+              <h2 class="padlore-cz__step-title">{{ section.settings.step_2 | escape }}</h2>
+              {%- if section.settings.show_units -%}
+                <div class="padlore-sg__units" role="group" aria-label="{{ 'padlore.customizer.units_label' | t | escape }}">
+                  <button type="button" class="padlore-sg__unit" data-sg-unit-btn="cm" aria-pressed="{% if unit == 'cm' %}true{% else %}false{% endif %}">cm</button>
+                  <button type="button" class="padlore-sg__unit" data-sg-unit-btn="in" aria-pressed="{% if unit == 'in' %}true{% else %}false{% endif %}">in</button>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="padlore-sg__sizes" role="group" aria-label="{{ section.settings.step_2 | escape }}">
+              {%- for line in size_lines -%}
+                {%- assign first_char = line | strip | slice: 0 -%}
+                {%- if first_char == '#' -%}
+                  <span class="padlore-sg__group">{{ line | strip | remove_first: '#' | strip | escape }}</span>
+                  {%- continue -%}
+                {%- endif -%}
+                {%- liquid
+                  assign key = line | strip | split: '|' | first | strip | replace: '×', 'x' | replace: 'X', 'x' | remove: ' ' | remove: 'cm'
+                  assign dims = key | split: 'x'
+                  assign w = dims[0] | plus: 0
+                  assign h = dims[1] | plus: 0
+
+                  # the product variant with the same size (its title, e.g. "80 × 30 cm")
+                  assign match = nil
+                  if product != blank
+                    for v in product.variants
+                      assign v_key = v.title | downcase | replace: '×', 'x' | remove: ' ' | remove: 'cm'
+                      if v_key == key
+                        assign match = v
+                        break
+                      endif
+                    endfor
+                  endif
+                  assign show = true
+                  if w == 0 or h == 0
+                    assign show = false
+                  elsif product != blank and match == nil
+                    assign show = false
+                  endif
+                -%}
+                {%- if show -%}
+                  <button
+                    type="button"
+                    class="padlore-sg__size"
+                    data-cz-size
+                    data-w="{{ w }}"
+                    data-h="{{ h }}"
+                    {% if match %}
+                      data-variant="{{ match.id }}"
+                      data-price="{{ match.price | money | escape }}"
+                      data-available="{{ match.available }}"
+                    {% endif %}
+                    aria-pressed="{% if key == default_size %}true{% else %}false{% endif %}"
+                  >
+                    <span class="padlore-sg__size-dim">
+                      <span class="padlore-sg__u padlore-sg__u--cm">{{ w }} × {{ h }}</span>
+                      <span class="padlore-sg__u padlore-sg__u--in">
+                        {%- render 'padlore-sg-in', cm: w %} × {% render 'padlore-sg-in', cm: h -%}
+                      </span>
+                    </span>
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+            <div class="padlore-cz__chosen">
+              <span class="padlore-cz__chosen-size" data-cz-chosen-size></span>
+              <span class="padlore-cz__price" data-cz-price></span>
+            </div>
+          </li>
+
+          {%- comment -%} 3 — Make it fit {%- endcomment -%}
+          <li class="padlore-cz__step is-locked" data-cz-step="3">
+            <div class="padlore-cz__step-head">
+              <span class="padlore-cz__num" aria-hidden="true"><span>3</span>{{ icon_check }}</span>
+              <h2 class="padlore-cz__step-title">{{ section.settings.step_3 | escape }}</h2>
+            </div>
+            <div class="padlore-cz__tools">
+              <p class="padlore-cz__note">{{ 'padlore.customizer.fit_note' | t | escape }}</p>
+              <div class="padlore-cz__zoom">
+                <span class="padlore-cz__zoom-label">{{ 'padlore.customizer.zoom_label' | t | escape }}</span>
+                <button type="button" class="padlore-cz__btn padlore-cz__btn--icon" data-cz-zoom-step="-1" aria-label="{{ 'padlore.customizer.zoom_out_label' | t | escape }}">
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20"><path d="M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <input class="padlore-cz__range" type="range" min="1" max="5" step="0.01" value="1" data-cz-zoom aria-label="{{ 'padlore.customizer.zoom_label' | t | escape }}">
+                <button type="button" class="padlore-cz__btn padlore-cz__btn--icon" data-cz-zoom-step="1" aria-label="{{ 'padlore.customizer.zoom_in_label' | t | escape }}">
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="padlore-cz__row">
+                <span class="padlore-cz__tool-label">{{ 'padlore.customizer.move_label' | t | escape }}</span>
+                <span class="padlore-cz__nudge">
+                  {%- assign nudges = 'left|-90,up|0,down|180,right|90' | split: ',' -%}
+                  {%- for n in nudges -%}
+                    {%- assign n_parts = n | split: '|' -%}
+                    <button type="button" class="padlore-cz__btn padlore-cz__btn--icon" data-cz-nudge="{{ n_parts[0] }}" aria-label="{{ 'padlore.customizer.move_label' | t | escape }} {{ n_parts[0] }}">
+                      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" style="transform: rotate({{ n_parts[1] }}deg);"><path d="M10 15.5V4.5M5 9.5l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  {%- endfor -%}
+                </span>
+              </div>
+              <div class="padlore-cz__row">
+                <button type="button" class="padlore-cz__btn" data-cz-rotate>
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M15.5 8.5A6 6 0 1 0 16 12M16 4v4.5h-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {{- 'padlore.customizer.rotate_label' | t | escape -}}
+                </button>
+                <button type="button" class="padlore-cz__btn" data-cz-center>{{ 'padlore.customizer.center_label' | t | escape }}</button>
+                <button type="button" class="padlore-cz__btn" data-cz-reset>{{ 'padlore.customizer.reset_label' | t | escape }}</button>
+              </div>
+            </div>
+          </li>
+
+          {%- comment -%} 4 — Review {%- endcomment -%}
+          <li class="padlore-cz__step is-locked" data-cz-step="4">
+            <div class="padlore-cz__step-head">
+              <span class="padlore-cz__num" aria-hidden="true"><span>4</span>{{ icon_check }}</span>
+              <h2 class="padlore-cz__step-title">{{ section.settings.step_4 | escape }}</h2>
+            </div>
+            <div class="padlore-cz__review">
+              <div class="padlore-cz__review-art"><canvas data-cz-review-canvas></canvas></div>
+              <dl class="padlore-cz__facts">
+                <div><dt>{{ 'padlore.customizer.fact_size' | t | escape }}</dt><dd data-cz-fact-size></dd></div>
+                <div><dt>{{ 'padlore.customizer.fact_quality' | t | escape }}</dt><dd>{{ quality_badge }}</dd></div>
+                {%- if can_buy -%}
+                  <div><dt>{{ 'padlore.customizer.fact_price' | t | escape }}</dt><dd data-cz-price></dd></div>
+                {%- endif -%}
+              </dl>
+            </div>
+            <p class="padlore-cz__quality-help" data-cz-quality-help></p>
+
+            {%- if can_buy -%}
+              <label class="padlore-cz__confirm">
+                <input type="checkbox" data-cz-confirm>
+                <span>{{ section.settings.confirm_text | escape }}</span>
+              </label>
+              <button type="button" class="button button--primary padlore-cz__add" data-cz-add disabled>
+                <span class="padlore-cz__spinner" aria-hidden="true"></span>
+                <span data-cz-add-text>{{ section.settings.add_label | escape }}</span>
+                <span class="padlore-cz__add-price" data-cz-price></span>
+              </button>
+              <p class="padlore-cz__status" data-cz-status role="status"></p>
+            {%- else -%}
+              <p class="padlore-cz__status">{{ section.settings.unavailable_text | escape }}</p>
+            {%- endif -%}
+
+            {%- if section.settings.privacy_text != blank -%}
+              <p class="padlore-cz__privacy">
+                {{ section.settings.privacy_text | escape }}
+                {%- if shop.privacy_policy != blank %}
+                  <a href="{{ shop.privacy_policy.url }}">{{ 'padlore.customizer.privacy_link_label' | t | escape }}</a>
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PADLORE Customize",
+  "tag": "section",
+  "class": "section section-padlore-customizer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Custom mat product",
+      "info": "Its variants must be the sizes, titled like \"80 × 30 cm\". Prices come from the variants. Without a product, the page is a preview only."
+    },
+    {
+      "type": "textarea",
+      "id": "sizes",
+      "label": "Sizes",
+      "info": "One per line, width x height in cm (80x30). A line starting with # is a group title. Sizes without a matching variant are hidden.",
+      "default": "# Mouse pads\n25x20\n30x25\n35x25\n35x30\n45x30\n45x40\n45x45\n# Desk mats\n60x30\n60x35\n60x40\n65x35\n70x30\n70x35\n70x40\n70x50\n80x30\n80x35\n80x40\n80x50\n80x55\n90x30\n90x35\n90x40\n90x45\n90x50\n# Full desk\n100x40\n100x50\n100x55\n120x50\n120x57"
+    },
+    {
+      "type": "text",
+      "id": "default_size",
+      "label": "Size shown first",
+      "default": "80x30"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small title",
+      "default": "Customize"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Create your mat."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Words in violet",
+      "info": "Must appear exactly in the heading.",
+      "default": "mat."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro",
+      "default": "Upload your image, choose your size and see it on a desk, to scale."
+    },
+    {
+      "type": "text",
+      "id": "step_1",
+      "label": "Step 1",
+      "default": "Upload your design"
+    },
+    {
+      "type": "text",
+      "id": "step_2",
+      "label": "Step 2",
+      "default": "Choose your size"
+    },
+    {
+      "type": "text",
+      "id": "step_3",
+      "label": "Step 3",
+      "default": "Make it fit"
+    },
+    {
+      "type": "text",
+      "id": "step_4",
+      "label": "Step 4",
+      "default": "Review your creation"
+    },
+    {
+      "type": "textarea",
+      "id": "confirm_text",
+      "label": "Confirmation checkbox",
+      "default": "I've checked my design: placement, crop and image quality. It will be printed as shown."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart button",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "unavailable_text",
+      "label": "Text without product",
+      "default": "Custom orders open soon."
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy note",
+      "default": "Your image is only used to make your mat."
+    },
+    {
+      "type": "header",
+      "content": "Print quality",
+      "info": "Provisional values: replace them with your supplier's requirements. Quality = pixels of the image used across the mat's width, per inch."
+    },
+    {
+      "type": "range",
+      "id": "q_excellent",
+      "min": 50,
+      "max": 400,
+      "step": 10,
+      "unit": "ppi",
+      "label": "Excellent from",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "q_acceptable",
+      "min": 30,
+      "max": 300,
+      "step": 10,
+      "unit": "ppi",
+      "label": "Acceptable from",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "label_excellent",
+      "label": "Excellent label",
+      "default": "Excellent quality"
+    },
+    {
+      "type": "text",
+      "id": "help_excellent",
+      "label": "Excellent message",
+      "default": "Your image is sharp enough for this size."
+    },
+    {
+      "type": "text",
+      "id": "label_acceptable",
+      "label": "Acceptable label",
+      "default": "Acceptable quality"
+    },
+    {
+      "type": "text",
+      "id": "help_acceptable",
+      "label": "Acceptable message",
+      "default": "Your image should print well. A larger image would be even sharper."
+    },
+    {
+      "type": "text",
+      "id": "label_low",
+      "label": "Low label",
+      "default": "Low resolution"
+    },
+    {
+      "type": "text",
+      "id": "help_low",
+      "label": "Low message",
+      "default": "Your image may look blurry at this size. Try a larger image, zoom out, or choose a smaller size."
+    },
+    {
+      "type": "header",
+      "content": "Files and messages"
+    },
+    {
+      "type": "range",
+      "id": "max_mb",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "MB",
+      "label": "Maximum file size",
+      "info": "Provisional: to confirm with a test order and your supplier.",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Units"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_units",
+      "label": "Show the cm / in switch",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "unit_default",
+      "label": "Unit shown first",
+      "info": "Automatic: inches for visitors in the United States, centimeters elsewhere.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "cm",
+          "label": "Centimeters"
+        },
+        {
+          "value": "in",
+          "label": "Inches"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "sheet",
+          "label": "Sheet on the dark background"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "sheet"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "surround_scheme",
+      "label": "Background around the sheet",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "PADLORE Customize"
+    }
+  ]
+}
+{% endschema %}

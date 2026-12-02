@@ -48,7 +48,7 @@ artistic, customizable mouse pads and desk mats. Slogan: *Your Pad. Your Story.*
 ## Technical conventions
 
 - Checks before every commit: `shopify theme check` (expected: 0 errors,
-  9 warnings inherited from Dawn), `node --check` on edited JS, schema JSON
+  27 warnings inherited from Dawn since the Theme Check update of 12/2026; before: 9), `node --check` on edited JS, schema JSON
   valid with no blank defaults.
 - PADLORE sections: `sections/padlore-*.liquid` + `assets/section-padlore-*.css`
   + small vanilla JS in `assets/padlore-*.js` (no libraries). Global layer:

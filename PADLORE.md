@@ -200,6 +200,15 @@ par-dessus, choix du design et de la taille, plusieurs formats par design).
 **✅ To-do du fondateur (liste à jour au 02/12/2026, à relire à chaque reprise)**
 
 Boutique / contenu
+- **Page Customize** (02/12/2026) : importer `CUSTOM_DESK_MAT_IMPORT.csv`
+  (colonne « Variant Price » à remplir avant), choisir ce produit dans la
+  section « PADLORE Customize », assigner le modèle « customize » à la page
+  Customize, puis commande test (paiement test Shopify) pour vérifier les
+  fichiers reçus. Demander au fournisseur : résolution/DPI, fond perdu,
+  marges, formats, poids max ; remplacer les seuils de qualité provisoires
+  (150 / 100 ppi) et la limite de 20 Mo dans la section. Ajouter à la
+  politique de confidentialité : les images importées sont stockées par
+  Shopify (lien non public mais non supprimable).
 - [ ] Créer les 6 collections et relier les 4 cartes de l'accueil.
 - [ ] Ajouter des produits (4 pour « Featured designs. ») et, pour chaque
       design, le design à plat (+ autres formats) dans « Find your fit. ».
@@ -632,3 +641,23 @@ Les mises à jour de Dawn pourront être récupérées plus tard, avec précauti
   Dawn quand il réapparaît) ; le tableau remplace les 30 pastilles sur cette
   page. Nouveau snippet `padlore-sg-in.liquid` (cm → pouces, 1 décimale).
   Accueil : seulement le sélecteur ajouté.
+- **Page Customize « Create your mat. »** (02/12/2026, maquette vidéo validée :
+  « juste incroyable ») : `sections/padlore-customizer.liquid`,
+  `assets/section-padlore-customizer.css`, `assets/padlore-customizer.js`,
+  modèle `templates/page.customize.json`, textes techniques dans
+  `locales/en.default.json` (`padlore.customizer.*`, pour rester sous 40
+  réglages). Bureau du Size Guide (échelle fixe 160 cm), Desk / Design
+  preview, 4 étapes (upload glisser-déposer / galerie, 30 tailles = vraies
+  variantes du produit choisi avec prix Shopify, cm | in partagé, déplacer /
+  pincer / zoom / flèches / rotation 90° / centrer / réinitialiser, revue avec
+  qualité, case de confirmation, Add to cart). Image toujours en « cover »,
+  jamais déformée. Qualité = pixels utilisés sur la largeur / pouces (seuils
+  provisoires réglables). Ajout au panier : fichier d'impression généré depuis
+  l'ORIGINAL (recadrage + rotation, jamais agrandi, max 16,7 Mpx pour iPhone,
+  JPEG 95 %), original, aperçu 800 px et réglages en propriétés cachées
+  (`_Print file`, `_Original`, `_Preview`, `_Settings`) via `/cart/add.js`.
+  **Non testé sur la boutique** : commande test à faire. Recherches : limite
+  ~20 Mo par fichier (non officielle), fichiers publics par lien et non
+  supprimables. Reste : aperçu dans le panier + « Edit design », masquer le
+  produit du catalogue. Fichier d'import produit : `CUSTOM_DESK_MAT_IMPORT.csv`.
+  Theme Check mis à jour : 27 avertissements hérités de Dawn (0 erreur).
